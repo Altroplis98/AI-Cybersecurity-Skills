@@ -1,0 +1,251 @@
+<!--
+  Cyber Program Navigator — Health Dashboard TEMPLATE
+  ---------------------------------------------------
+  The skill replaces the STATE object below with the real session-state JSON,
+  then this page renders itself. Sample data is filled in so it renders as a
+  worked example. Self-contained: no external scripts/fonts/calls (Artifact CSP).
+  When publishing as an Artifact, drop this comment + the <!doctype>/<head>/<body>
+  wrapper (the host adds them) and load `artifact-design` + `dataviz` first.
+-->
+<style>
+  :root{
+    --bg:#f6f8fc;--card:#fff;--ink:#0f172a;--muted:#5b6b86;--line:#e3e8f0;--accent:#1f3864;
+    --red:#ef4444;--amber:#f59e0b;--green:#22c55e;--grid:#c7d2e4;
+  }
+  @media (prefers-color-scheme:dark){:root{--bg:#0b1220;--card:#111a2e;--ink:#eef2fb;--muted:#93a4c3;--line:#22304d;--accent:#7c9cff;--grid:#2c3d63}}
+  :root[data-theme="dark"]{--bg:#0b1220;--card:#111a2e;--ink:#eef2fb;--muted:#93a4c3;--line:#22304d;--accent:#7c9cff;--grid:#2c3d63}
+  :root[data-theme="light"]{--bg:#f6f8fc;--card:#fff;--ink:#0f172a;--muted:#5b6b86;--line:#e3e8f0;--accent:#1f3864;--grid:#c7d2e4}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.5}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 64px}
+  h1{font-size:24px;margin:0} h2{font-size:18px;margin:26px 0 12px}
+  .muted{color:var(--muted)} .small{font-size:13px}
+  .sub{color:var(--muted);font-size:13px;margin:4px 0 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .grid{display:grid;gap:14px}
+  /* tabs */
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 4px;border-bottom:1px solid var(--line)}
+  .tab{padding:9px 14px;border:none;background:none;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer;border-bottom:2px solid transparent}
+  .tab.active{color:var(--ink);border-bottom-color:var(--accent)}
+  .panel{display:none;padding-top:14px} .panel.active{display:block}
+  /* kpi */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+  .kpi .n{font-size:32px;font-weight:800;line-height:1}
+  .kpi .l{font-size:12px;color:var(--muted);margin-top:6px}
+  /* gap cards */
+  .gaps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .gap{border-left:4px solid var(--red);border-radius:0 10px 10px 0;padding:10px 12px;background:var(--card);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .gap .h{font-weight:700;font-size:14px} .gap .d{font-size:12px;color:var(--muted);margin-top:4px}
+  /* heatmap */
+  .heat{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+  .hc{border-radius:9px;padding:10px;color:#0b1220}
+  .hc .id{font-weight:700;font-size:13px} .hc .nm{font-size:11px;opacity:.85}
+  .hc .sc{font-size:12px;margin-top:6px;font-weight:600}
+  .lvl0,.lvl1{background:var(--red);color:#fff} .lvl2{background:var(--amber)} .lvl3,.lvl4{background:var(--green);color:#08210f}
+  .att{background-image:repeating-linear-gradient(45deg,transparent,transparent 5px,rgba(0,0,0,.14) 5px,rgba(0,0,0,.14) 7px)}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:12px;color:var(--muted)}
+  .legend i{width:13px;height:13px;border-radius:4px;display:inline-block;margin-right:5px;vertical-align:-2px}
+  /* bars */
+  .bar{height:16px;border-radius:8px;background:var(--line);overflow:hidden;display:flex}
+  .bar .imp{background:var(--green)} .bar .par{background:var(--amber)} .bar .no{background:var(--red)}
+  table{width:100%;border-collapse:collapse;font-size:13px} th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+  .flag{font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:rgba(239,68,68,.15);color:#dc2626}
+  /* roadmap */
+  .road{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .col h3{font-size:14px;margin:0 0 8px} .init{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px;background:var(--card)}
+  .init .t{font-weight:700;font-size:13px} .init .m{font-size:11px;color:var(--muted);margin-top:4px}
+  .pill{font-size:11px;padding:2px 7px;border-radius:999px;background:rgba(31,56,100,.1);color:var(--accent)}
+  .tblwrap{overflow-x:auto}
+  .foot{margin-top:26px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+</style>
+
+<div class="wrap">
+  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:baseline">
+    <div>
+      <h1>Cybersecurity Program Health</h1>
+      <p class="sub" id="hdr">—</p>
+    </div>
+    <span class="pill" id="asof">as of —</span>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-p="exec">Executive Summary</button>
+    <button class="tab" data-p="csf">Framework Detail</button>
+    <button class="tab" data-p="cis">CIS Controls</button>
+    <button class="tab" data-p="stack">Security Stack</button>
+    <button class="tab" data-p="road">Roadmap</button>
+  </div>
+
+  <!-- EXEC -->
+  <section class="panel active" id="exec">
+    <div class="kpis">
+      <div class="card kpi"><div class="n" id="overall">—</div><div class="l">Overall health (0–4)</div></div>
+      <div class="card kpi"><div class="n" id="target">—</div><div class="l">Avg target</div></div>
+      <div class="card kpi"><div class="n" id="conf">—</div><div class="l">Evidence-backed</div></div>
+      <div class="card kpi"><div class="n" id="ncrit">—</div><div class="l">Critical gaps</div></div>
+    </div>
+    <h2>Function maturity — current vs target</h2>
+    <div class="card" style="display:flex;justify-content:center"><svg id="radar" width="440" height="360" viewBox="0 0 440 360"></svg></div>
+    <h2>Top critical gaps</h2>
+    <div class="gaps" id="topgaps"></div>
+  </section>
+
+  <!-- CSF -->
+  <section class="panel" id="csf">
+    <h2>NIST CSF 2.0 — 22 categories</h2>
+    <div class="heat" id="heat"></div>
+    <div class="legend">
+      <span><i style="background:var(--red)"></i>0–1 Not/Ad-hoc</span>
+      <span><i style="background:var(--amber)"></i>2 Documented</span>
+      <span><i style="background:var(--green)"></i>3–4 Managed/Optimized</span>
+      <span><i class="att" style="background:var(--muted)"></i>hatched = attested (not evidenced)</span>
+    </div>
+  </section>
+
+  <!-- CIS -->
+  <section class="panel" id="cis">
+    <div class="kpis" style="margin-bottom:8px">
+      <div class="card kpi"><div class="n" id="ig1">—</div><div class="l">IG1 hygiene complete</div></div>
+      <div class="card kpi"><div class="n" id="cisig">—</div><div class="l">Implementation Group</div></div>
+    </div>
+    <h2>Control coverage (in-scope IG)</h2>
+    <div class="card tblwrap"><table><thead><tr><th>#</th><th>Control</th><th>Coverage</th></tr></thead><tbody id="cistb"></tbody></table></div>
+  </section>
+
+  <!-- STACK -->
+  <section class="panel" id="stack">
+    <h2>Security stack — coverage &amp; ownership</h2>
+    <div class="card tblwrap"><table><thead><tr><th>Domain</th><th>Tool</th><th>Coverage</th><th>Owner</th><th>Flag</th></tr></thead><tbody id="stacktb"></tbody></table></div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section class="panel" id="road">
+    <h2>Prioritized roadmap</h2>
+    <div class="road" id="roadcols"></div>
+  </section>
+
+  <div class="foot" id="foot"></div>
+</div>
+
+<script>
+/* ==== STATE: the skill replaces this object with the real session-state JSON ==== */
+const STATE = {
+  meta:{org_alias:"Acme (alias)",assessor:"Alex Aviles",as_of_date:"2026-07-18",assessment_version:1,
+        frameworks:{implementation_group:"IG2"}},
+  functions:[ /* derived roll-up: mean current & target per function */
+    {id:"GV",name:"Govern",current:2.3,target:3},
+    {id:"ID",name:"Identify",current:1.7,target:3},
+    {id:"PR",name:"Protect",current:2.4,target:3},
+    {id:"DE",name:"Detect",current:1.5,target:3},
+    {id:"RS",name:"Respond",current:2.0,target:3},
+    {id:"RC",name:"Recover",current:1.5,target:2}
+  ],
+  categories:[
+    {id:"GV.OC",name:"Org Context",current:3,target:3,confidence:"evidence-backed"},
+    {id:"GV.RM",name:"Risk Strategy",current:2,target:3,confidence:"attested"},
+    {id:"GV.RR",name:"Roles & Auth",current:3,target:3,confidence:"evidence-backed"},
+    {id:"GV.PO",name:"Policy",current:2,target:3,confidence:"evidence-backed"},
+    {id:"GV.OV",name:"Oversight",current:2,target:3,confidence:"attested"},
+    {id:"GV.SC",name:"Supply Chain",current:1,target:3,confidence:"attested"},
+    {id:"ID.AM",name:"Asset Mgmt",current:2,target:3,confidence:"evidence-backed"},
+    {id:"ID.RA",name:"Risk Assess",current:2,target:3,confidence:"attested"},
+    {id:"ID.IM",name:"Improvement",current:1,target:3,confidence:"attested"},
+    {id:"PR.AA",name:"Identity/Access",current:2,target:3,confidence:"evidence-backed"},
+    {id:"PR.AT",name:"Awareness",current:3,target:3,confidence:"evidence-backed"},
+    {id:"PR.DS",name:"Data Security",current:2,target:3,confidence:"attested"},
+    {id:"PR.PS",name:"Platform Sec",current:2,target:3,confidence:"evidence-backed"},
+    {id:"PR.IR",name:"Infra Resilience",current:3,target:3,confidence:"attested"},
+    {id:"DE.CM",name:"Cont. Monitoring",current:2,target:3,confidence:"evidence-backed"},
+    {id:"DE.AE",name:"Event Analysis",current:1,target:3,confidence:"attested"},
+    {id:"RS.MA",name:"Incident Mgmt",current:2,target:3,confidence:"evidence-backed"},
+    {id:"RS.AN",name:"Incident Analysis",current:2,target:3,confidence:"attested"},
+    {id:"RS.CO",name:"IR Comms",current:2,target:3,confidence:"attested"},
+    {id:"RS.MI",name:"Mitigation",current:2,target:3,confidence:"attested"},
+    {id:"RC.RP",name:"Recovery Exec",current:1,target:2,confidence:"attested"},
+    {id:"RC.CO",name:"Recovery Comms",current:2,target:2,confidence:"attested"}
+  ],
+  cis:[
+    {n:1,name:"Enterprise Assets",imp:60,par:20,no:20},{n:2,name:"Software Assets",imp:50,par:20,no:30},
+    {n:3,name:"Data Protection",imp:45,par:30,no:25},{n:4,name:"Secure Config",imp:55,par:25,no:20},
+    {n:5,name:"Account Mgmt",imp:70,par:20,no:10},{n:6,name:"Access Control",imp:65,par:20,no:15},
+    {n:7,name:"Vuln Mgmt",imp:60,par:25,no:15},{n:8,name:"Audit Logs",imp:40,par:30,no:30},
+    {n:14,name:"Awareness Training",imp:85,par:10,no:5},{n:17,name:"Incident Response",imp:55,par:30,no:15}
+  ],
+  ig1_complete:78,
+  stack:[
+    {domain:"Endpoint/EDR",tool:"CrowdStrike",coverage:92,owner:"SecOps",shelfware:false},
+    {domain:"SIEM/Logging",tool:"Sentinel",coverage:55,owner:"SecOps",shelfware:false},
+    {domain:"Vuln Mgmt",tool:"Tenable",coverage:70,owner:"IT Ops",shelfware:false},
+    {domain:"Identity",tool:"Entra ID",coverage:88,owner:"IAM",shelfware:false},
+    {domain:"Cloud Posture",tool:"Defender for Cloud",coverage:40,owner:"(unowned)",shelfware:true},
+    {domain:"DLP",tool:"Purview",coverage:15,owner:"(unowned)",shelfware:true}
+  ],
+  roadmap:[
+    {name:"Close MFA gaps",horizon:"quick-win",moves:"PR.AA 2→3",effort:"S",cost:"$"},
+    {name:"Enable crown-jewel logging",horizon:"quick-win",moves:"DE.CM 2→3",effort:"S",cost:"$"},
+    {name:"TPRM process build",horizon:"foundational",moves:"GV.SC 1→3",effort:"M",cost:"$$"},
+    {name:"Detection engineering practice",horizon:"foundational",moves:"DE.AE 1→3",effort:"M",cost:"$$"},
+    {name:"24×7 detection (MDR)",horizon:"strategic",moves:"DE/RS →3",effort:"L",cost:"$$$"}
+  ]
+};
+
+const $=id=>document.getElementById(id);
+const clr=s=>s==null?"var(--muted)":s<=1?"var(--red)":s==2?"var(--amber)":"var(--green)";
+
+/* header + KPIs */
+$("hdr").textContent=`${STATE.meta.org_alias} · assessed by ${STATE.meta.assessor} · NIST CSF 2.0 + CIS v8 (${STATE.meta.frameworks.implementation_group})`;
+$("asof").textContent="as of "+STATE.meta.as_of_date+" · v"+STATE.meta.assessment_version;
+const cats=STATE.categories;
+const overall=cats.reduce((a,c)=>a+(c.current||0),0)/cats.length;
+const tgt=cats.reduce((a,c)=>a+c.target,0)/cats.length;
+const ev=cats.filter(c=>c.confidence==="evidence-backed").length/cats.length*100;
+const gaps=cats.map(c=>({...c,delta:c.target-(c.current||0),critical:(c.target-(c.current||0))>=2||c.current===0})).filter(g=>g.critical).sort((a,b)=>b.delta-a.delta);
+$("overall").textContent=overall.toFixed(1);
+$("target").textContent=tgt.toFixed(1);
+$("conf").textContent=Math.round(ev)+"%";
+$("ncrit").textContent=gaps.length;
+
+/* radar */
+(function(){
+  const f=STATE.functions,cx=220,cy=180,R=130,n=f.length,max=4;
+  const ang=i=>(-Math.PI/2)+(i*2*Math.PI/n);
+  const pt=(i,v)=>[cx+Math.cos(ang(i))*R*v/max,cy+Math.sin(ang(i))*R*v/max];
+  let s="";
+  for(let g=1;g<=max;g++){let p=f.map((_,i)=>pt(i,g).join(",")).join(" ");s+=`<polygon points="${p}" fill="none" stroke="var(--grid)" stroke-width="1"/>`}
+  f.forEach((_,i)=>{const[x,y]=pt(i,max);s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--grid)" stroke-width="1"/>`});
+  const poly=arr=>f.map((d,i)=>pt(i,arr(d)).join(",")).join(" ");
+  s+=`<polygon points="${poly(d=>d.target)}" fill="rgba(124,156,255,.12)" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"/>`;
+  s+=`<polygon points="${poly(d=>d.current)}" fill="rgba(34,197,94,.20)" stroke="var(--green)" stroke-width="2.5"/>`;
+  f.forEach((d,i)=>{const[x,y]=pt(i,max+0.55);s+=`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="var(--ink)" font-weight="600">${d.name}</text>`});
+  s+=`<text x="${cx}" y="345" text-anchor="middle" font-size="11" fill="var(--muted)">● current  ┄ target</text>`;
+  $("radar").innerHTML=s;
+})();
+
+/* top gaps */
+$("topgaps").innerHTML=gaps.slice(0,5).map(g=>`<div class="gap"><div class="h">${g.id} · ${g.name}</div><div class="d">${g.current??'?'} → ${g.target} (Δ${g.delta})${g.confidence!=='evidence-backed'?' · '+g.confidence:''}</div></div>`).join("")||'<p class="muted small">No critical gaps.</p>';
+
+/* heatmap */
+$("heat").innerHTML=cats.map(c=>{const lv=c.current==null?0:c.current;const att=c.confidence!=='evidence-backed'?' att':'';return `<div class="hc lvl${lv}${att}"><div class="id">${c.id}</div><div class="nm">${c.name}</div><div class="sc">${c.current==null?'?':c.current} / ${c.target}</div></div>`}).join("");
+
+/* cis */
+$("ig1").textContent=STATE.ig1_complete+"%";
+$("cisig").textContent=STATE.meta.frameworks.implementation_group;
+$("cistb").innerHTML=STATE.cis.map(c=>`<tr><td>${c.n}</td><td>${c.name}</td><td><div class="bar"><div class="imp" style="width:${c.imp}%"></div><div class="par" style="width:${c.par}%"></div><div class="no" style="width:${c.no}%"></div></div><span class="muted" style="font-size:11px">${c.imp}% implemented</span></td></tr>`).join("");
+
+/* stack */
+$("stacktb").innerHTML=STATE.stack.map(s=>`<tr><td>${s.domain}</td><td>${s.tool}</td><td style="color:${s.coverage<80?'var(--amber)':'var(--green)'}">${s.coverage}%</td><td>${s.owner}</td><td>${s.shelfware?'<span class="flag">shelfware</span>':s.owner.includes('unowned')?'<span class="flag">unowned</span>':''}</td></tr>`).join("");
+
+/* roadmap */
+const hz=[["quick-win","Quick Wins · 0–90d"],["foundational","Foundational · 3–12mo"],["strategic","Strategic · 12–36mo"]];
+$("roadcols").innerHTML=hz.map(([k,label])=>`<div class="col"><h3>${label}</h3>${STATE.roadmap.filter(r=>r.horizon===k).map(r=>`<div class="init"><div class="t">${r.name}</div><div class="m">${r.moves} · ${r.effort} · ${r.cost}</div></div>`).join("")||'<p class="muted small">—</p>'}</div>`).join("");
+
+$("foot").innerHTML="Indicative self-assessment — not an audit or certification. NIST CSF 2.0 (public domain) · CIS Controls v8 © Center for Internet Security, CC BY-NC-SA 4.0. Attested/unknown scores are not independently evidenced.";
+
+/* tabs */
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));
+  t.classList.add("active");$(t.dataset.p).classList.add("active");
+});
+</script>

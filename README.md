@@ -8,7 +8,7 @@ A growing collection of **AI Agent Skills for cybersecurity** — packaged, reus
 
 [![License: MIT](https://img.shields.io/github/license/Altroplis98/AI-Cybersecurity-Skills)](LICENSE)
 [![Last Commit](https://img.shields.io/github/last-commit/Altroplis98/AI-Cybersecurity-Skills)](https://github.com/Altroplis98/AI-Cybersecurity-Skills/commits)
-![Skills](https://img.shields.io/badge/skills-4-blue)
+![Skills](https://img.shields.io/badge/skills-5-blue)
 ![Built for Claude](https://img.shields.io/badge/built%20for-Claude-8A2BE2)
 ![Domain](https://img.shields.io/badge/domain-cybersecurity-1f6feb)
 
@@ -30,6 +30,7 @@ The focus is on real day-to-day security work: triaging alerts, running incident
 | [incident-response-runbook](skills/incident-response-runbook/) | 🚨 Incident Response | Drive an incident end to end — triage, containment, eradication, recovery, and a post-incident writeup. |
 | [security-control-review](skills/security-control-review/) | 🏛️ Governance & Review | Assess a proposed control, policy, or change against a risk framework and produce a decision memo. |
 | [cmmi-maturity-assessment](skills/cmmi-maturity-assessment/) | 📈 Program & Process Maturity | Adaptive, evidence-based CMMI v2.0 maturity rating of a process or program, with a polished HTML scorecard and roadmap to the next level. |
+| [cyber-program-navigator](skills/cyber-program-navigator/) | 📈 Program & Process Maturity | Five-phase, evidence-first assessment of a whole security program against NIST CSF 2.0 + CIS v8 — target-state, health dashboard, and prioritized roadmap. |
 
 > More on the way. See [CONTRIBUTING.md](CONTRIBUTING.md) for how skills are structured and added.
 
