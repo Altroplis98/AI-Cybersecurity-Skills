@@ -1,0 +1,71 @@
+name: validate-skills
+
+on:
+  push:
+    paths:
+      - "skills/**"
+      - ".github/workflows/validate-skills.yml"
+  pull_request:
+    paths:
+      - "skills/**"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate every SKILL.md
+        shell: bash
+        run: |
+          set -euo pipefail
+          fail=0
+
+          # Every skill folder (except the template) must have a SKILL.md
+          for dir in skills/*/; do
+            name="$(basename "$dir")"
+            [ "$name" = "_template" ] && continue
+            if [ ! -f "${dir}SKILL.md" ]; then
+              echo "::error::${dir} is missing SKILL.md"
+              fail=1
+            fi
+          done
+
+          # Validate frontmatter of each SKILL.md
+          while IFS= read -r -d '' file; do
+            dir="$(dirname "$file")"
+            folder="$(basename "$dir")"
+            [ "$folder" = "_template" ] && continue
+
+            # Must start with a YAML frontmatter block
+            if [ "$(head -n1 "$file")" != "---" ]; then
+              echo "::error file=$file::Missing opening '---' frontmatter fence"
+              fail=1
+              continue
+            fi
+
+            fm="$(awk 'NR>1{ if($0=="---") exit; print }' "$file")"
+            name_val="$(printf '%s\n' "$fm" | sed -n 's/^name:[[:space:]]*//p' | head -n1)"
+            desc_val="$(printf '%s\n' "$fm" | sed -n 's/^description:[[:space:]]*//p' | head -n1)"
+
+            if [ -z "$name_val" ]; then
+              echo "::error file=$file::Frontmatter missing 'name'"
+              fail=1
+            elif [ "$name_val" != "$folder" ]; then
+              echo "::error file=$file::name '$name_val' does not match folder '$folder'"
+              fail=1
+            fi
+
+            if [ -z "$desc_val" ]; then
+              echo "::error file=$file::Frontmatter missing 'description'"
+              fail=1
+            elif [ "${#desc_val}" -lt 40 ]; then
+              echo "::warning file=$file::description is short (<40 chars); make it a strong trigger"
+            fi
+          done < <(find skills -name SKILL.md -print0)
+
+          if [ "$fail" -ne 0 ]; then
+            echo "Skill validation failed."
+            exit 1
+          fi
+          echo "All skills valid."
