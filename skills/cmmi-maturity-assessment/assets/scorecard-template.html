@@ -1,0 +1,161 @@
+<!--
+  CMMI Maturity Scorecard — TEMPLATE
+  ----------------------------------
+  The skill copies this file and replaces the sample values below with the real
+  assessment. Sample data is filled in so the template renders as a worked example.
+
+  Replace, per assessment:
+   • {{SCOPE}}, {{DATE}}, {{ASSESSOR}} in the header
+   • .rating-value / .rating-sub numbers
+   • .confidence pill class + label
+   • one .cell per in-scope PA (data-level sets the color)
+   • rows in the PA detail table and the roadmap table
+   • the rationale paragraphs
+
+  When publishing as an Artifact, drop this comment and the <!doctype>/<head>/<body>
+  wrapper (the Artifact host adds those). Load the `artifact-design` and `dataviz`
+  skills first. Keep it self-contained (no external assets).
+-->
+<style>
+  :root{
+    --bg:#f7f8fb; --card:#ffffff; --ink:#0f172a; --muted:#5b6b86;
+    --line:#e3e8f0; --accent:#7c5cff;
+    --l0:#64748b; --l1:#ef4444; --l2:#f97316; --l3:#eab308; --l4:#84cc16; --l5:#22c55e;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0b1220; --card:#111a2e; --ink:#eef2fb; --muted:#93a4c3; --line:#22304d; }
+  }
+  :root[data-theme="dark"]{ --bg:#0b1220; --card:#111a2e; --ink:#eef2fb; --muted:#93a4c3; --line:#22304d; }
+  :root[data-theme="light"]{ --bg:#f7f8fb; --card:#ffffff; --ink:#0f172a; --muted:#5b6b86; --line:#e3e8f0; }
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.5}
+  .wrap{max-width:1040px;margin:0 auto;padding:32px 20px 64px}
+  h1{font-size:26px;margin:0 0 4px} h2{font-size:19px;margin:32px 0 12px}
+  .muted{color:var(--muted)} .small{font-size:13px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+
+  /* header rating band */
+  .band{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+  .rating-value{font-size:44px;font-weight:800;line-height:1}
+  .rating-sub{font-size:15px;color:var(--muted);margin-top:6px}
+  .pill{display:inline-block;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+  .conf-high{background:rgba(34,197,94,.15);color:#16a34a}
+  .conf-med{background:rgba(245,158,11,.16);color:#d97706}
+  .conf-low{background:rgba(239,68,68,.16);color:#dc2626}
+
+  /* heatmap */
+  .heat{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .cell{border-radius:10px;padding:12px;color:#fff}
+  .cell .pa{font-weight:700;font-size:15px} .cell .nm{font-size:12px;opacity:.9}
+  .cell .lv{font-size:13px;margin-top:8px;font-weight:600}
+  .cell[data-level="0"]{background:var(--l0)}
+  .cell[data-level="1"]{background:var(--l1)}
+  .cell[data-level="2"]{background:var(--l2)}
+  .cell[data-level="3"]{background:var(--l3);color:#0b1220}
+  .cell[data-level="4"]{background:var(--l4);color:#0b1220}
+  .cell[data-level="5"]{background:var(--l5);color:#0b1220}
+
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:12px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{width:14px;height:14px;border-radius:4px;display:inline-block}
+
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+  .tag{font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px}
+  .tag-quick{background:rgba(34,197,94,.16);color:#16a34a}
+  .tag-found{background:rgba(124,92,255,.16);color:#7c5cff}
+  .sr{font-size:11px;color:var(--muted);font-style:italic}
+  .disclaimer{border-left:3px solid var(--accent);padding:10px 14px;background:rgba(124,92,255,.06);
+    border-radius:0 10px 10px 0;font-size:13px}
+  .tblwrap{overflow-x:auto}
+</style>
+
+<div class="wrap">
+
+  <!-- ===== Header ===== -->
+  <h1>CMMI Maturity Scorecard</h1>
+  <p class="muted small">Scope: <strong>{{SCOPE}}</strong> · Assessed {{DATE}} · By {{ASSESSOR}} · Model: CMMI v2.0 (indicative self-assessment)</p>
+
+  <div class="card band" style="margin-top:14px">
+    <div>
+      <div class="rating-value">Staged&nbsp;ML&nbsp;2</div>
+      <div class="rating-sub">Indicative ≈ 2.4 · trending ML 3</div>
+    </div>
+    <div style="text-align:right">
+      <div class="pill conf-med">Confidence: Medium</div>
+      <div class="rating-sub">Blocked by: <strong>CAR</strong> (CL1)</div>
+    </div>
+  </div>
+
+  <!-- ===== Heatmap ===== -->
+  <h2>Practice-area heatmap</h2>
+  <div class="heat">
+    <!-- one .cell per in-scope PA; data-level drives the color -->
+    <div class="cell" data-level="3"><div class="pa">GOV</div><div class="nm">Governance</div><div class="lv">CL 3</div></div>
+    <div class="cell" data-level="3"><div class="pa">PLAN</div><div class="nm">Planning</div><div class="lv">CL 3</div></div>
+    <div class="cell" data-level="2"><div class="pa">MC</div><div class="nm">Monitor &amp; Control</div><div class="lv">CL 2</div></div>
+    <div class="cell" data-level="2"><div class="pa">RSK</div><div class="nm">Risk &amp; Opportunity</div><div class="lv">CL 2</div></div>
+    <div class="cell" data-level="3"><div class="pa">IRP</div><div class="nm">Incident Res. &amp; Prev.</div><div class="lv">CL 3</div></div>
+    <div class="cell" data-level="3"><div class="pa">CM</div><div class="nm">Config Management</div><div class="lv">CL 3</div></div>
+    <div class="cell" data-level="1"><div class="pa">CAR</div><div class="nm">Causal Analysis</div><div class="lv">CL 1</div></div>
+    <div class="cell" data-level="2"><div class="pa">PQA</div><div class="nm">Process/Quality QA</div><div class="lv">CL 2</div></div>
+    <div class="cell" data-level="3"><div class="pa">PCM</div><div class="nm">Process Management</div><div class="lv">CL 3</div></div>
+    <div class="cell" data-level="2"><div class="pa">MPM</div><div class="nm">Perf. &amp; Measurement</div><div class="lv">CL 2</div></div>
+  </div>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--l0)"></i>0 Incomplete</span>
+    <span><i class="sw" style="background:var(--l1)"></i>1 Initial</span>
+    <span><i class="sw" style="background:var(--l2)"></i>2 Managed</span>
+    <span><i class="sw" style="background:var(--l3)"></i>3 Defined</span>
+    <span><i class="sw" style="background:var(--l4)"></i>4 Quant. Managed</span>
+    <span><i class="sw" style="background:var(--l5)"></i>5 Optimizing</span>
+  </div>
+
+  <!-- ===== PA detail ===== -->
+  <h2>Practice-area detail</h2>
+  <div class="card tblwrap">
+    <table>
+      <thead><tr><th>PA</th><th>Now</th><th>Target</th><th>Evidence seen</th><th>Gap to next level</th></tr></thead>
+      <tbody>
+        <tr><td><strong>GOV</strong></td><td>3</td><td>3</td><td>Charter, monthly steering minutes, budget line</td><td>At target. For CL4: manage governance against KPIs.</td></tr>
+        <tr><td><strong>RSK</strong></td><td>2</td><td>3</td><td>Risk register w/ owners; team-level review <span class="sr">(review cadence self-reported)</span></td><td>Promote to org-wide risk standard; tailoring guidance; multi-team adoption.</td></tr>
+        <tr><td><strong>IRP</strong></td><td>3</td><td>3</td><td>Org IR runbook, incident tickets, PIRs</td><td>At target. For CL4: manage MTTR/recurrence vs targets.</td></tr>
+        <tr><td><strong>CAR</strong></td><td>1</td><td>2</td><td>Ad hoc RCA on major incidents only</td><td>Adopt standard RCA method; track corrective actions to closure.</td></tr>
+        <tr><td><strong>MPM</strong></td><td>2</td><td>3</td><td>Dashboards exist; not tied to objectives</td><td>Define KPIs vs targets; trace decisions to the data.</td></tr>
+        <!-- add a row per in-scope PA -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===== Rationale ===== -->
+  <h2>Rating rationale</h2>
+  <div class="card small">
+    <p>The program shows consistent <strong>Defined (CL3)</strong> practice in governance, planning, incident response, configuration, and process management — org-wide standards exist and are followed, backed by evidence. The <strong>staged maturity holds at ML2</strong> because staged ratings are pass/fail across every in-scope area, and <strong>CAR sits at CL1</strong>: root-cause analysis is reactive and unstandardized. Risk management and measurement are solid at the team level (CL2) but not yet an org standard managed by numbers.</p>
+    <p class="muted">Confidence is <strong>Medium</strong>: most areas are evidenced, but the RSK review cadence is self-reported and no quantitative management (CL4) evidence was provided.</p>
+  </div>
+
+  <!-- ===== Roadmap ===== -->
+  <h2>Roadmap to the next level</h2>
+  <p class="muted small">Blocking practice areas first — these are what raise the staged rating.</p>
+  <div class="card tblwrap">
+    <table>
+      <thead><tr><th>PA</th><th>Move</th><th>Action</th><th>Priority</th><th>Evidence to produce</th></tr></thead>
+      <tbody>
+        <tr><td><strong>CAR</strong></td><td>1 → 2</td><td>Adopt a standard RCA method (5-whys/fishbone) for every SEV-1/2; track corrective actions to closure.</td><td><span class="tag tag-quick">Quick win</span></td><td>RCA template, action tracker, closed actions</td></tr>
+        <tr><td><strong>RSK</strong></td><td>2 → 3</td><td>Promote the risk register to an org-wide standard with tailoring guidance; roll out across teams.</td><td><span class="tag tag-found">Foundational</span></td><td>Org risk standard, multi-team registers, review records</td></tr>
+        <tr><td><strong>MPM</strong></td><td>2 → 3</td><td>Define a security KPI set (MTTR, patch SLA, phishing-report rate) with targets and exec review.</td><td><span class="tag tag-found">Foundational</span></td><td>KPI definitions, targets vs actuals, decisions traced to data</td></tr>
+        <tr><td><strong>MC</strong></td><td>2 → 3</td><td>Standardize status tracking and corrective-action triggers across the program.</td><td><span class="tag tag-quick">Quick win</span></td><td>Standard status report, corrective-action log</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===== Appendix / disclaimer ===== -->
+  <h2>Notes</h2>
+  <div class="disclaimer">
+    <strong>Indicative self-assessment — not an official CMMI appraisal.</strong> CMMI® is a model owned by ISACA. Official maturity ratings require a certified Lead Appraiser and a formal benchmark appraisal. This scorecard is an internal self-assessment structured on the public v2.0 framework and confers no official rating. Items marked <em>self-reported</em> were not independently evidenced.
+  </div>
+
+</div>
