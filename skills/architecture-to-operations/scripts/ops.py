@@ -7,7 +7,7 @@
   ops.py complete STATE --task ID --by NAME --result pass|fail --evidence REF [--date YYYY-MM-DD]
   ops.py diff     OLD NEW
 """
-import argparse, calendar as cal, csv, datetime as dt, hashlib, json, os, pathlib, re, sys
+import argparse, calendar as cal, csv, datetime as dt, hashlib, importlib.util, json, os, pathlib, re, sys
 
 DOMAINS = {"identity": ("IAM", "Identity"), "network-ot": ("NET", "Network and OT"), "endpoint": ("END", "Endpoint and email"),
            "cloud": ("CLD", "Cloud"), "data": ("DAT", "Data"), "detection": ("DET", "Detection and response"),
@@ -199,27 +199,58 @@ def cell(s):
     return "'" + s if s and s[0] in "=+-@\t\r" else s  # stop spreadsheets from running text as a formula
 
 
+def grc_items(st):
+    """Dated GRC work, as one-time tasks. The grc-program skill owns those rules."""
+    if not st.get("grc"):
+        return [], ""
+    p = pathlib.Path(__file__).resolve().parents[2] / "grc-program/scripts/grc.py"
+    if not p.exists():
+        return [], "GRC items are missing: the grc-program skill isn't installed next to this one."
+    spec = importlib.util.spec_from_file_location("grc", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    err, _ = m.check(st)
+    if err:
+        sys.exit("Fix these GRC records first:\n" + "\n".join(err))
+    return m.due_items(st), ""
+
+
+def guard(st, out, allow_repo):
+    if st["meta"].get("data_class") == "fictional" or allow_repo:
+        return
+    for d in pathlib.Path(out).resolve().parents:
+        if (d / ".git").exists():
+            sys.exit(f"Stopped: {out} is inside a git repository ({d}). Company security data must stay on company systems.\n"
+                     "Save it to approved company storage. Use --allow-repo only for a private, company-owned repository.")
+
+
 def make_calendar(st, out, today):
+    grc, note = grc_items(st)
     controls, tasks, ops = parts(st)
     ok = approvals(st)
     dom = {c["id"]: c["domain"] for c in controls}
     present = [d for d in DOMAINS if any(c["domain"] == d and c["status"] in LIVE for c in controls)]
     waiting = [d for d in present if d not in ok]
-    if not set(present) & set(ok):
+    if not set(present) & set(ok) and not grc:
         sys.exit("No approved domains. Get the register approved, then run: ops.py approve")
     use = [t for t in active(tasks) if all(dom[c] in ok for c in t["control_ids"])]
     names = {c["id"]: c["name"] for c in controls}
     late = sorted((t for t in use if t.get("next_due") and date(t["next_due"]) < today), key=lambda t: t["next_due"])
     own = lambda t: t.get("owner") or "**No owner**"
     L = [f"# Security Ownership Calendar: {md(st['meta'].get('org_alias', ''))}", "",
-         f"**Confidential** · As of {today} · {len(use)} tasks", "",
-         "Approved: " + "; ".join(f"{DOMAINS[d][1]} ({md(ok[d]['approved_by'])}, {ok[d]['date']})" for d in DOMAINS if d in ok)]
+         ("**Fictional example data**" if st["meta"].get("data_class") == "fictional" else "**Confidential: keep on company systems**") + f" · As of {today} · {len(use)} recurring tasks" + (f", {len(grc)} one-time GRC items" if grc else ""), "",
+         "Approved: " + "; ".join(f"{DOMAINS[d][1]} ({md(ok[d]['approved_by'])}, {ok[d]['date']})" for d in DOMAINS if d in ok) or "Approved: none yet"]
+    if note:
+        L += ["", f"**{note}**"]
+        print("WARNING", note, file=sys.stderr)
     if waiting:
         L += ["", f"**Not included, awaiting approval:** {', '.join(DOMAINS[d][1] for d in waiting)}"]
     L += ["", "## Needs a decision", ""]
     need = [f"- **Overdue:** {t['id']} {md(t['name'])}, due {t['next_due']} ({own(t)})" for t in late]
     need += [f"- **No owner:** {c['id']} {md(c['name'])}" for c in controls if c["domain"] in ok and c["status"] in LIVE and not c.get("owner")]
     need += [f"- **No owner:** {t['id']} {md(t['name'])}" for t in use if not t.get("owner")]
+    need += [f"- **{'Expired' if g['kind'] == 'exception' else 'Overdue'}:** {g['id']} {md(g['name'])}, due {g['due']} ({own(g)})" for g in grc if date(g["due"]) < today]
+    need += [f"- **No owner:** {g['id']} {md(g['name'])}" for g in grc if not g["owner"]]
     cap = {c["tier"]: c["hours_per_month"] for c in ops.get("capacity", [])}
     rows = []
     for tier, label in TIERS.items():
@@ -231,6 +262,14 @@ def make_calendar(st, out, today):
                 need.append(f"- **Over capacity:** {label} needs {n:.1f} hours a month and has {a}")
     L += need or ["Nothing right now."]
     L += ["", "## Workload", "", "| Role | Tasks | Hours needed per month | Hours available | Used |", "|---|---|---|---|---|"] + rows
+    soon = [g for g in grc if date(g["due"]) <= today + dt.timedelta(days=30)]
+    if soon:
+        by = {t: sum(g["hours"] for g in soon if g["tier"] == t) for t in TIERS}
+        L += ["", "One-time GRC work due within 30 days, on top of the hours above: " + ", ".join(f"{TIERS[t]} {h:g} h" for t, h in by.items() if h) + "."]
+    if grc:
+        L += ["", "## One-time GRC items", "", "Dates come from the GRC records. Hours marked ~ are estimates.", "",
+              "| Due | ID | Task | Owner | Role | Hours |", "|---|---|---|---|---|---|"]
+        L += [f"| {g['due']} | {g['id']} | {md(g['name'])} | {md(own(g))} | {TIERS[g['tier']]} | {'~' if g['estimated'] else ''}{g['hours']:g} |" for g in grc]
     L += ["", "## Tasks by frequency"]
     for f, (label, _) in FREQ.items():
         group = [t for t in use if t["frequency"] == f]
@@ -242,7 +281,7 @@ def make_calendar(st, out, today):
             if mine:
                 L += ["", f"**{tl}**", "", "| ID | Task | Owner | Next due | Hours | Evidence |", "|---|---|---|---|---|---|"]
                 L += [f"| {t['id']} | {md(t['name'])} | {md(own(t))} | {t.get('next_due') or 'On change'} | {t['hours']} | {md(t['evidence'])} |" for t in mine]
-    L += ["", "## Next 12 months", "", "Monthly and less frequent tasks. Overdue work appears in the current month.", "", "| Month | Due |", "|---|---|"]
+    L += ["", "## Next 12 months", "", "Monthly and less frequent tasks, plus one-time GRC items. Overdue work appears in the current month.", "", "| Month | Due |", "|---|---|"]
     first = today.replace(day=1)
     due = {add_months(first, i): [] for i in range(12)}
     for t in use:
@@ -253,6 +292,10 @@ def make_calendar(st, out, today):
                 if t["id"] not in due[k]:
                     due[k].append(t["id"])
                 n += 1
+    for g in grc:
+        k = max(date(g["due"]), today).replace(day=1)
+        if k in due and g["id"] not in due[k]:
+            due[k].append(g["id"])
     L += [f"| {m:%b %Y} | {', '.join(sorted(v)) or '—'} |" for m, v in due.items()]
     L += ["", "## Controls covered", "", "| Control | Status | Owner | Tasks |", "|---|---|---|---|"]
     L += [f"| {c['id']} {md(names[c['id']])} | {c['status'].replace('-', ' ').capitalize()} | {md(c.get('owner') or '**No owner**')} | "
@@ -265,6 +308,9 @@ def make_calendar(st, out, today):
             w.writerow(map(cell, [FREQ[t["frequency"]][0], TIERS[t["tier"]], t["id"], t["name"], " ".join(t["control_ids"]),
                                   DOMAINS[dom[t["control_ids"][0]]][1], t.get("owner") or "NO OWNER", t.get("next_due") or "",
                                   "Yes" if t in late else "", t["hours"], round(hours_month(t), 2), t["evidence"]]))
+        for g in grc:
+            w.writerow(map(cell, ["One time", TIERS[g["tier"]], g["id"], g["name"], " ".join(g["control_ids"]), "GRC", g["owner"] or "NO OWNER", g["due"],
+                                  "Yes" if date(g["due"]) < today else "", g["hours"], "", "Decision, review, or closure logged in the GRC record"]))
     print(f"Wrote {out}.md and {out}.csv" + (f". Left out (not approved): {', '.join(waiting)}" if waiting else ""))
 
 
@@ -323,7 +369,7 @@ def main():
     today = dt.date.today()
     p = s.add_parser("validate"); p.add_argument("state"); p.add_argument("--domain", choices=DOMAINS); p.add_argument("--program", action="store_true", help="also check that every CSF category has a control")
     p = s.add_parser("approve"); p.add_argument("state"); p.add_argument("--domain", choices=DOMAINS, required=True); p.add_argument("--by", required=True); p.add_argument("--date", type=date, default=today)
-    p = s.add_parser("calendar"); p.add_argument("state"); p.add_argument("--out", required=True); p.add_argument("--as-of", type=date, default=today)
+    p = s.add_parser("calendar"); p.add_argument("state"); p.add_argument("--out", required=True); p.add_argument("--as-of", type=date, default=today); p.add_argument("--allow-repo", action="store_true", help="only for a private, company-owned repository")
     p = s.add_parser("complete"); p.add_argument("state"); p.add_argument("--task", required=True); p.add_argument("--by", required=True)
     p.add_argument("--result", choices=["pass", "fail"], required=True); p.add_argument("--evidence", required=True); p.add_argument("--date", type=date, default=today)
     p = s.add_parser("diff"); p.add_argument("old"); p.add_argument("new")
@@ -349,6 +395,7 @@ def main():
         if err:
             report(err, warn)
             sys.exit("Fix the errors before building the calendar.")
+        guard(st, a.out, a.allow_repo)
         return make_calendar(st, a.out, a.as_of)
     elif a.cmd == "complete":
         complete(st, a)

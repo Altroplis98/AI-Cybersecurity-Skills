@@ -1,6 +1,6 @@
 # Security Ownership Calendar: Larkspur Outfitters (fictional)
 
-**Confidential** · As of 2026-12-22 · 9 tasks
+**Fictional example data** · As of 2026-12-22 · 9 recurring tasks
 
 Approved: Identity (Security Manager, 2026-10-01)
 
@@ -75,7 +75,7 @@ Approved: Identity (Security Manager, 2026-10-01)
 
 ## Next 12 months
 
-Monthly and less frequent tasks. Overdue work appears in the current month.
+Monthly and less frequent tasks, plus one-time GRC items. Overdue work appears in the current month.
 
 | Month | Due |
 |---|---|

@@ -3,7 +3,7 @@
 
     python3 build_dashboard.py state.json dashboard.html [--as-of YYYY-MM-DD] [--fragment]
 """
-import argparse, datetime as dt, json, pathlib, sys
+import argparse, datetime as dt, importlib.util, json, pathlib, sys
 
 FUNCS = {"GV": "Govern", "ID": "Identify", "PR": "Protect", "DE": "Detect", "RS": "Respond", "RC": "Recover"}
 CATS = {"GV.OC": "Org Context", "GV.RM": "Risk Strategy", "GV.RR": "Roles & Auth", "GV.PO": "Policy", "GV.OV": "Oversight",
@@ -22,6 +22,39 @@ PER_YEAR = {"daily": 260, "weekly": 52, "biweekly": 26, "monthly": 12, "quarterl
 TIERS = [("analyst", "Analyst"), ("engineer", "Engineer"), ("manager", "Manager"), ("partner", "Partner teams")]
 DOMAINS = {"identity": "Identity", "network-ot": "Network and OT", "endpoint": "Endpoint and email", "cloud": "Cloud", "data": "Data",
            "detection": "Detection and response", "recovery": "Recovery", "governance": "Governance, people and vendors"}
+
+
+def grc_module():
+    """The grc-program skill owns the GRC rules, so use its copy instead of repeating them here."""
+    p = pathlib.Path(__file__).resolve().parents[2] / "grc-program/scripts/grc.py"
+    if not p.exists():
+        return None
+    spec = importlib.util.spec_from_file_location("grc", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def grc_view(st, today):
+    if not st.get("grc"):
+        return None
+    m = grc_module()
+    if not m:
+        print("WARNING GRC tab left out: the grc-program skill isn't installed next to this one.", file=sys.stderr)
+        return None
+    err, _ = m.check(st)
+    if err:
+        sys.exit("Fix these GRC records first:\n" + "\n".join(err))
+    return m.analyze(st, today)
+
+
+def guard(st, out, allow_repo):
+    if st["meta"].get("data_class") == "fictional" or allow_repo:
+        return
+    for d in pathlib.Path(out).resolve().parents:
+        if (d / ".git").exists():
+            sys.exit(f"Stopped: {out} is inside a git repository ({d}). The health dashboard must stay on company systems.\n"
+                     "Save it to approved company storage. Use --allow-repo only for a private, company-owned repository.")
 
 
 def mean(xs):
@@ -120,7 +153,7 @@ def view(st, today):
     ig1 = [status_of(s) for s in safe if s.get("ig") == "IG1"]
     m = st["meta"]
     return dict(meta=dict(org_alias=m.get("org_alias", ""), assessor=m.get("assessor", ""), as_of_date=today.isoformat(),
-                          assessment_version=m.get("assessment_version", 1),
+                          assessment_version=m.get("assessment_version", 1), fictional=m.get("data_class") == "fictional",
                           frameworks=dict(implementation_group=m.get("frameworks", {}).get("implementation_group", ""))),
                 functions=funcs, categories=cats, cis=cis,
                 ig1_complete=round(ig1.count("implemented") / len(ig1) * 100) if ig1 else None,
@@ -128,7 +161,7 @@ def view(st, today):
                             shelfware=s.get("shelfware", False)) for s in st.get("stack_map", [])],
                 roadmap=[dict(name=r["name"], horizon=r["horizon"], moves=r.get("score_movement") or ", ".join(r.get("moves", [])),
                               effort=r.get("effort", ""), cost=r.get("cost_band", "")) for r in st.get("roadmap", [])],
-                ops=ops_view(st, cats, today))
+                ops=ops_view(st, cats, today), grc=grc_view(st, today))
 
 
 def main():
@@ -136,8 +169,10 @@ def main():
     ap.add_argument("state"); ap.add_argument("out")
     ap.add_argument("--as-of", type=dt.date.fromisoformat, default=dt.date.today())
     ap.add_argument("--fragment", action="store_true", help="leave out the html/head/body wrapper")
+    ap.add_argument("--allow-repo", action="store_true", help="only for a private, company-owned repository")
     a = ap.parse_args()
     st = json.loads(pathlib.Path(a.state).read_text(encoding="utf-8"))
+    guard(st, a.out, a.allow_repo)
     tpl = (pathlib.Path(__file__).resolve().parent.parent / "assets/dashboard-template.html").read_text(encoding="utf-8")
     data = json.dumps(view(st, a.as_of), ensure_ascii=False).replace("<", "\\u003c")
     head, rest = tpl.split("/*STATE_BEGIN*/"); tail = rest.split("/*STATE_END*/")[1]

@@ -9,7 +9,8 @@
       "csf": "NIST CSF 2.0",
       "cis": "CIS Controls v8",
       "implementation_group": "IG2"
-    }
+    },
+    "data_class": "fictional"
   },
   "target_profile": {
     "GV": {

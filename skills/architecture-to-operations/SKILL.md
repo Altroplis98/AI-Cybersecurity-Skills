@@ -5,6 +5,9 @@ description: Write a security architecture document for a whole security program
 
 # Architecture to Operations
 
+## Company data stays on company systems
+**The risk register and health dashboard must stay on company systems.** So must the session-state JSON behind them. Keep real data in company-approved storage and company-approved AI accounts. Never publish it as an artifact or link outside company systems, and never put it in a personal account or a public or personal repository. If you're not sure the environment is approved, ask first, and use fictional data (`"data_class": "fictional"` in `meta`) until the user confirms. Never mark real data as fictional. The same goes for the architecture document and calendar.
+
 ## Purpose
 An architecture document says what should exist. It rarely says who keeps it working. This skill produces both, linked by control IDs:
 
@@ -53,8 +56,9 @@ Record what exists, not what's hoped for. If the user isn't sure a control works
 
 ### Stage 3: Ownership calendar
 1. Run `python3 scripts/ops.py calendar state.json --out calendar` to write `calendar.md` and `calendar.csv` (opens in Excel). Domains that aren't approved are left out and named.
-2. Point out what needs a decision first: unowned work, roles over capacity, and overdue tasks.
-3. If a role is over capacity, offer trade-offs: lower the frequency on low-risk controls, automate, move work to a partner team, or accept the risk in writing. Don't cut tasks without the user's decision.
+2. If the state has a `grc` section, the calendar also lists every dated GRC item (exceptions, policy reviews, findings) as a one-time task. This needs the [`grc-program`](../grc-program/) skill alongside. To change those dates, change the GRC record.
+3. Point out what needs a decision first: unowned work, roles over capacity, and overdue tasks.
+4. If a role is over capacity, offer trade-offs: lower the frequency on low-risk controls, automate, move work to a partner team, or accept the risk in writing. Don't cut tasks without the user's decision.
 
 ### Keeping it current
 - **Task finished:** `ops.py complete state.json --task IAM-02-T1 --date 2026-04-03 --by "Name" --result pass --evidence "link or file name"`. This logs it, sets the next due date, and adds passed work to `evidence_register`. Ask for the evidence if it's missing; don't log a pass without it.

@@ -52,6 +52,14 @@
               ]
             }
           }
+        },
+        "data_class": {
+          "type": "string",
+          "enum": [
+            "company",
+            "fictional"
+          ],
+          "description": "Missing means company. Company data must stay on company systems"
         }
       }
     },
@@ -647,6 +655,555 @@
                 "type": "string"
               }
             }
+          }
+        }
+      }
+    },
+    "grc": {
+      "type": "object",
+      "description": "Written by grc-program. Risk scores use CIS RAM (impact x expectancy, 1-25), not the 0-3 control scale.",
+      "properties": {
+        "threshold": {
+          "type": "object",
+          "properties": {
+            "acceptable_below": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "set_by": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            }
+          }
+        },
+        "risks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "status",
+              "impact",
+              "expectancy"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^R-[0-9]{3}$"
+              },
+              "name": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "open",
+                  "accepted",
+                  "closed"
+                ]
+              },
+              "owner": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "control_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "csf": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "tier": {
+                "type": "string",
+                "enum": [
+                  "analyst",
+                  "engineer",
+                  "manager",
+                  "partner"
+                ]
+              },
+              "hours": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "closed": {
+                "type": "object"
+              },
+              "impact": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "expectancy": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "obligations_impact": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "cis": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "plan": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "treatment": {
+                "type": "string",
+                "enum": [
+                  "undecided",
+                  "mitigate",
+                  "transfer",
+                  "avoid",
+                  "accept"
+                ]
+              },
+              "due": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "next_review": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "acceptance": {
+                "type": "object",
+                "required": [
+                  "by",
+                  "date",
+                  "expires",
+                  "ref",
+                  "score"
+                ]
+              }
+            }
+          }
+        },
+        "policies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "status"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^POL-[0-9]{2}$"
+              },
+              "name": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "draft",
+                  "approved",
+                  "retired"
+                ]
+              },
+              "owner": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "control_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "csf": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "tier": {
+                "type": "string",
+                "enum": [
+                  "analyst",
+                  "engineer",
+                  "manager",
+                  "partner"
+                ]
+              },
+              "hours": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "closed": {
+                "type": "object"
+              },
+              "version": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "approver": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "approved_date": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "next_review": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "location": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "exceptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "status",
+              "reason"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^EX-[0-9]{3}$"
+              },
+              "name": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "requested",
+                  "approved",
+                  "closed"
+                ]
+              },
+              "owner": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "control_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "csf": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "tier": {
+                "type": "string",
+                "enum": [
+                  "analyst",
+                  "engineer",
+                  "manager",
+                  "partner"
+                ]
+              },
+              "hours": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "closed": {
+                "type": "object"
+              },
+              "policy_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "risk_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "reason": {
+                "type": "string"
+              },
+              "compensating": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "requested_by": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "approver": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "approved_date": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "expires": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "decision_ref": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "renewals": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "obligations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "status"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^OB-[0-9]{2}$"
+              },
+              "name": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "retired"
+                ]
+              },
+              "owner": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "control_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "csf": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "tier": {
+                "type": "string",
+                "enum": [
+                  "analyst",
+                  "engineer",
+                  "manager",
+                  "partner"
+                ]
+              },
+              "hours": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "closed": {
+                "type": "object"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "law",
+                  "regulation",
+                  "contract",
+                  "insurance",
+                  "standard"
+                ]
+              },
+              "requirement": {
+                "type": "string"
+              },
+              "next_due": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              }
+            }
+          }
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "status",
+              "severity"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^F-[0-9]{3}$"
+              },
+              "name": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "open",
+                  "closed"
+                ]
+              },
+              "owner": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "control_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "csf": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "tier": {
+                "type": "string",
+                "enum": [
+                  "analyst",
+                  "engineer",
+                  "manager",
+                  "partner"
+                ]
+              },
+              "hours": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "closed": {
+                "type": "object"
+              },
+              "source": {
+                "type": "string"
+              },
+              "severity": {
+                "type": "string",
+                "enum": [
+                  "critical",
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              },
+              "opened": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "due": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "risk_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "log": {
+          "type": "array",
+          "items": {
+            "type": "object"
           }
         }
       }
