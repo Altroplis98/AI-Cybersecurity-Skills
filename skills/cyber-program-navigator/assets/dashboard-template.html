@@ -53,7 +53,7 @@
   .col h3{font-size:14px;margin:0 0 8px} .init{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px;background:var(--card)}
   .init .t{font-weight:700;font-size:13px} .init .m{font-size:11px;color:var(--muted);margin-top:4px}
   .pill{font-size:11px;padding:2px 7px;border-radius:999px;background:rgba(31,56,100,.1);color:var(--accent)}
-  .tblwrap{overflow-x:auto} #ops .tblwrap table{min-width:480px} .flag{white-space:nowrap}
+  .tblwrap{overflow-x:auto} #ops .tblwrap table,#grc .tblwrap table{min-width:480px} .flag{white-space:nowrap}
   .foot{margin-top:26px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
 </style>
 
@@ -66,6 +66,8 @@
     <span class="pill" id="asof">as of —</span>
   </div>
 
+  <p class="small" id="handling" style="margin:12px 0 0;font-weight:600"></p>
+
   <div class="tabs" id="tabs">
     <button class="tab active" data-p="exec">Executive Summary</button>
     <button class="tab" data-p="csf">Framework Detail</button>
@@ -73,6 +75,7 @@
     <button class="tab" data-p="stack">Security Stack</button>
     <button class="tab" data-p="road">Roadmap</button>
     <button class="tab" data-p="ops" id="opstab" hidden>Operations</button>
+    <button class="tab" data-p="grc" id="grctab" hidden>GRC</button>
   </div>
 
   <!-- EXEC -->
@@ -142,6 +145,26 @@
     <div class="card tblwrap"><table><thead><tr><th>Due</th><th>Task</th><th>Owner</th><th>Hours</th></tr></thead><tbody id="opsnext"></tbody></table></div>
     <h2>Controls by domain</h2>
     <div class="card tblwrap"><table><thead><tr><th>Domain</th><th>In place</th><th>Partial</th><th>Planned</th></tr></thead><tbody id="opsdom"></tbody></table></div>
+  </section>
+
+  <!-- GRC -->
+  <section class="panel" id="grc">
+    <div class="kpis">
+      <div class="card kpi"><div class="n" id="gabove">—</div><div class="l" id="gabovel">Unacceptable risks</div></div>
+      <div class="card kpi"><div class="n" id="gexc">—</div><div class="l" id="gexcl">Expired exceptions</div></div>
+      <div class="card kpi"><div class="n" id="gpol">—</div><div class="l">Policies overdue for review</div></div>
+      <div class="card kpi"><div class="n" id="gfin">—</div><div class="l" id="gfinl">Open findings</div></div>
+    </div>
+    <h2>Needs attention</h2>
+    <div class="card tblwrap"><table><thead><tr><th>Item</th><th>Issue</th><th>Owner</th></tr></thead><tbody id="gatt"></tbody></table></div>
+    <h2>Top risks</h2>
+    <div class="card tblwrap"><table><thead><tr><th>Risk</th><th>Score (1–25)</th><th>Treatment</th><th>Owner</th></tr></thead><tbody id="grisk"></tbody></table></div>
+    <h2>Scores to revisit</h2>
+    <div class="card" id="grev"></div>
+    <h2>Due in the next 30 days</h2>
+    <div class="card tblwrap"><table><thead><tr><th>Due</th><th>Item</th><th>Owner</th></tr></thead><tbody id="gnext"></tbody></table></div>
+    <h2>Obligations</h2>
+    <div class="card tblwrap"><table><thead><tr><th>Obligation</th><th>Controls in place</th><th>Next due</th><th>Owner</th></tr></thead><tbody id="gobl"></tbody></table></div>
   </section>
 
   <div class="foot" id="foot"></div>
@@ -221,6 +244,20 @@ if(STATE.ops){const o=STATE.ops;$("opstab").hidden=false;
   $("opsnext").innerHTML=o.upcoming.map(u=>`<tr><td style="white-space:nowrap">${u.due}</td><td><b>${u.id}</b> ${u.name}</td><td>${u.owner||"No owner"}</td><td>${u.hours}</td></tr>`).join("")||'<tr><td colspan="4" class="muted">Nothing due.</td></tr>';
   $("opsdom").innerHTML=o.domains.map(d=>`<tr><td>${d.name}</td><td>${d.in_place}</td><td>${d.partial}</td><td>${d.planned}</td></tr>`).join("");
 }
+
+/* grc */
+if(STATE.grc){const g=STATE.grc,flag=s=>`<span class="flag">${s}</span>`;$("grctab").hidden=false;
+  $("gabove").textContent=g.above==null?"—":g.above;
+  $("gabovel").textContent=g.above==null?"Risk threshold not set":`Unacceptable risks (score ${g.threshold} or higher)`;
+  $("gexc").textContent=g.exceptions_expired;$("gexcl").textContent=`Expired exceptions (${g.exceptions_active} active)`;
+  $("gpol").textContent=g.policies_overdue;$("gfin").textContent=g.findings_open;$("gfinl").textContent=`Open findings (${g.findings_overdue} overdue)`;
+  $("gatt").innerHTML=g.attention.map(a=>`<tr><td><b>${a.id}</b> ${a.name}</td><td>${flag(a.issue)}</td><td>${a.owner||"No owner"}</td></tr>`).join("")||'<tr><td colspan="3" class="muted">Nothing needs attention.</td></tr>';
+  $("grisk").innerHTML=g.risks.slice(0,10).map(r=>`<tr><td><b>${r.id}</b> ${r.name}</td><td style="white-space:nowrap"><b>${r.score}</b> <span class="muted">(${r.impact}×${r.expectancy})</span>${r.above&&!r.accepted?" "+flag("not acceptable"):""}</td><td>${r.treatment}</td><td>${r.owner||"No owner"}</td></tr>`).join("")||'<tr><td colspan="4" class="muted">No risks recorded.</td></tr>';
+  $("grev").innerHTML=g.revisit.map(x=>`<p class="small" style="margin:4px 0"><b>${x.id}</b> · ${x.reason}</p>`).join("")||'<p class="muted small" style="margin:0">None.</p>';
+  $("gnext").innerHTML=g.upcoming.map(u=>`<tr><td style="white-space:nowrap">${u.due}</td><td><b>${u.id}</b> ${u.name}</td><td>${u.owner||"No owner"}</td></tr>`).join("")||'<tr><td colspan="3" class="muted">Nothing due.</td></tr>';
+  $("gobl").innerHTML=g.obligations.map(o=>`<tr><td><b>${o.id}</b> ${o.name}</td><td>${o.controls?`${o.in_place} of ${o.controls}`:flag("no control")}</td><td style="white-space:nowrap">${o.due||"—"}</td><td>${o.owner||"No owner"}</td></tr>`).join("")||'<tr><td colspan="4" class="muted">No obligations recorded.</td></tr>';
+}
+$("handling").textContent=STATE.meta.fictional?"Fictional example data":"Confidential: keep on company systems";
 
 /* tabs */
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{

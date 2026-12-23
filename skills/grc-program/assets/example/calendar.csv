@@ -1,0 +1,21 @@
+﻿Frequency,Role,Task ID,Task,Controls,Domain,Owner,Next due,Overdue,Hours each,Hours per month,Evidence
+Monthly,Analyst,IAM-02-T1,Review users and devices without MFA,IAM-02,Identity,Security Analyst,2027-01-10,,2,2.0,MFA coverage report and list of gaps
+Monthly,Analyst,IAM-04-T2,Spot-check that 10 leavers were disabled within 24 hours,IAM-04,Identity,Security Analyst,2027-01-15,,1,1.0,Sample with leave and disable times
+Monthly,Partner teams,IAM-04-T1,"Confirm the monthly leaver list, including contractors",IAM-04,Identity,HR Operations Lead,2027-01-05,,1,1.0,Confirmed leaver list
+Quarterly,Analyst,IAM-03-T1,Review all admin role members and remove unneeded access,IAM-03,Identity,Security Analyst,2027-01-05,,4,1.33,Signed-off review listing removals
+Quarterly,Engineer,IAM-01-T1,Compare the app inventory to the single sign-on list,IAM-01,Identity,Identity Engineer,2027-01-15,,3,1.0,Comparison list with a decision for each unconnected app
+Quarterly,Manager,IAM-02-T2,Re-approve or remove each MFA exception,IAM-02,Identity,Security Manager,2027-01-08,,1,0.33,Exception list with decisions and expiry dates
+Twice a year,Engineer,IAM-06-T1,Test emergency sign-in and confirm the alert fires,IAM-06,Identity,Identity Engineer,2026-12-01,Yes,2,0.33,Test record with alert time
+Twice a year,Engineer,IAM-05-T1,"Review service account owners, access, and secret age",IAM-05,Identity,NO OWNER,2027-01-20,,6,1.0,Updated inventory with removals
+When something changes,Manager,IAM-03-T2,Approve new admin role assignments,IAM-03,Identity,Security Manager,,,0.5,0.0,Approved access request
+One time,Manager,POL-01,Review policy: Access Control Policy,IAM-02 IAM-03,GRC,Security Manager,2026-11-20,Yes,1,,"Decision, review, or closure logged in the GRC record"
+One time,Manager,EX-002,Renew or close exception: Emergency account kept outside password rotation,IAM-06,GRC,Identity Engineer,2026-12-01,Yes,1,,"Decision, review, or closure logged in the GRC record"
+One time,Analyst,F-001,Fix high finding: Former contractor accounts still active,IAM-04,GRC,Security Analyst,2026-12-10,Yes,2,,"Decision, review, or closure logged in the GRC record"
+One time,Manager,OB-01,Meet obligation: Cyber insurance: MFA on remote access and admin accounts,IAM-02 IAM-03,GRC,Security Manager,2027-01-15,,3,,"Decision, review, or closure logged in the GRC record"
+One time,Engineer,F-002,Fix medium finding: No alert when an admin role is assigned,IAM-03,GRC,Identity Engineer,2027-01-18,,4,,"Decision, review, or closure logged in the GRC record"
+One time,Manager,R-005,Finish risk treatment: Lost laptop → local files → minor data loss,,GRC,Security Analyst,2027-02-26,,1,,"Decision, review, or closure logged in the GRC record"
+One time,Manager,EX-001,Renew or close exception: 14 store devices without MFA,IAM-02,GRC,Identity Engineer,2027-03-31,,1,,"Decision, review, or closure logged in the GRC record"
+One time,Manager,R-001,Finish risk treatment: Stolen store password → payment system → card data exposed,IAM-02,GRC,Identity Engineer,2027-03-31,,1,,"Decision, review, or closure logged in the GRC record"
+One time,Manager,OB-02,Meet obligation: Payment card security standard,,GRC,Security Manager,2027-04-30,,1,,"Decision, review, or closure logged in the GRC record"
+One time,Manager,POL-02,Review policy: Information Security Policy,,GRC,Security Manager,2027-06-10,,4,,"Decision, review, or closure logged in the GRC record"
+One time,Manager,R-003,Finish risk treatment: Vendor breach → customer data → privacy claims,,GRC,Security Manager,2027-06-30,,1,,"Decision, review, or closure logged in the GRC record"
