@@ -1,6 +1,6 @@
 ---
 name: architecture-to-operations
-description: Write a security architecture document for a whole security program, then turn every control in it into an operational ownership calendar with owners, frequencies, hours, and evidence. Use when the user wants a security architecture document, a control register, a security operations calendar, a "who owns what and when" plan, or wants to update, approve, or log completed upkeep tasks. Shares one session-state JSON with cyber-program-navigator and feeds its health dashboard. To score the program, use cyber-program-navigator instead.
+description: Write a security architecture document for a whole security program, then turn every control in it into an operational ownership calendar with owners, frequencies, hours, success criteria, and evidence, and schedule the work sessions. Use when the user wants a security architecture document, a control register, a security operations calendar, a "who owns what and when" plan, or wants to schedule, update, approve, or log completed upkeep tasks. Shares one session-state JSON with cyber-program-navigator and feeds its health dashboard. To score the program, use cyber-program-navigator instead.
 ---
 
 # Architecture to Operations
@@ -14,11 +14,13 @@ An architecture document says what should exist. It rarely says who keeps it wor
 1. **Architecture document**: the design, one domain at a time.
 2. **Control register**: what each control needs to stay effective. The user approves it.
 3. **Ownership calendar**: recurring tasks with one owner, a due date, and proof.
+4. **Work schedule**: sessions on each owner's calendar, with success criteria.
 
 ## When to use
 - "Write our security architecture document."
 - "Who owns each control, and how often do we check it?"
 - "Build or update our security operations calendar."
+- "Schedule this month's security work."
 - "Log that we finished the access review."
 
 Not for scoring maturity (`cyber-program-navigator`) or rating one process (`cmmi-maturity-assessment`).
@@ -47,7 +49,7 @@ Work through **one domain at a time**, and stop at each checkpoint. Default orde
 Record what exists, not what's hoped for. If the user isn't sure a control works, mark it `partial` and say why.
 
 ### Stage 2: Control register
-1. For each in-place or partial control, record what could drift, then add upkeep tasks using [`references/upkeep-patterns.md`](references/upkeep-patterns.md). Each task needs an owner, tier, frequency, hours, and evidence.
+1. For each in-place or partial control, record what could drift, then add upkeep tasks using [`references/upkeep-patterns.md`](references/upkeep-patterns.md). Each task needs an owner, tier, frequency, hours, success criteria, and evidence. Draft 2 or 3 criteria per task for the user to confirm.
 2. Never guess an owner. Leave it `null`, and it's reported as a gap.
 3. Never guess hours silently. Propose a number and mark it as an estimate for the user to confirm.
 4. Run `python3 scripts/ops.py validate state.json --domain identity`. Fix errors; show warnings to the user.
@@ -60,6 +62,19 @@ Record what exists, not what's hoped for. If the user isn't sure a control works
 3. Point out what needs a decision first: unowned work, roles over capacity, and overdue tasks.
 4. If a role is over capacity, offer trade-offs: lower the frequency on low-risk controls, automate, move work to a partner team, or accept the risk in writing. Don't cut tasks without the user's decision.
 
+### Stage 4: Work schedule
+The [`ops-scheduler`](../../agents/ops-scheduler.md) agent can do steps 1 to 3. It proposes only. To use it in Claude Code on a company device, copy `ops-scheduler.md` into `.claude/agents/` in the folder that holds the records, then ask: *"Use ops-scheduler to plan the next four weeks."* Its tools don't include a calendar, so it can't send anything. To let it check for conflicts, add only your calendar connector's **read** tool to its `tools` line.
+
+1. Set `operations.scheduling.timezone` in the state, plus working hours and holidays if the defaults (09:00 to 16:00, lunch at noon) don't fit.
+2. If a **company** calendar tool is connected and can read free/busy, write the owners' busy times to a CSV (`owner,start,end`, local time). Times only, never meeting titles.
+3. Run `python3 scripts/schedule.py plan state.json --out schedule --weeks 4 [--busy busy.csv]`. Tasks with no owner or no success criteria aren't scheduled; they're listed under **Needs a decision**.
+4. **Checkpoint:** show `schedule.md`. Only after the user clearly approves the sessions, run
+   `python3 scripts/schedule.py book state.json schedule.json --by "Name"`.
+5. Put the sessions on calendars one of two ways:
+   - **Calendar files:** add `--ics invites` to the command above. It writes one `.ics` file per owner, marked private, for them to import. Nothing is sent. Import each file once, because a second import can create duplicates.
+   - **Company calendar tool:** after booking, create the events from `schedule.json`. Show the attendee list first and get a yes, because invitations send email. Never use a personal calendar for company work.
+6. After a session, log the work with `ops.py complete`. If a session passes with nothing logged, the next plan says so and proposes a new time.
+
 ### Keeping it current
 - **Task finished:** `ops.py complete state.json --task IAM-02-T1 --date 2026-04-03 --by "Name" --result pass --evidence "link or file name"`. This logs it, sets the next due date, and adds passed work to `evidence_register`. Ask for the evidence if it's missing; don't log a pass without it.
 - **Task failed:** log it with `--result fail`. The dashboard shows it until a later check passes.
@@ -69,12 +84,13 @@ Record what exists, not what's hoped for. If the user isn't sure a control works
 ## Rules
 - Every in-place or partial control has at least one active task. Every task traces to a control.
 - Planned controls have no tasks. They belong on the roadmap.
+- No session without an owner and success criteria. A session that took place isn't proof the work was done.
 - One accountable owner per control and per task. "IT and Security" is two owners.
 - The security tiers are analyst, engineer, and manager. Work done by other teams uses `partner`, and doesn't count against security's hours.
 - Completed tasks can support a score of 3. They never change a score; the assessor does that.
 
 ## Output
-Two documents: the architecture document (one section per domain, plus an overview) and the ownership calendar. If the user works in Word, Excel, or another tool, deliver them in that format. Always include the updated JSON. See [`assets/example/`](assets/example/) for a finished one-domain run with fictional data.
+Three documents: the architecture document (one section per domain, plus an overview), the ownership calendar, and the work schedule. If the user works in Word, Excel, or another tool, deliver them in that format. Always include the updated JSON. See [`assets/example/`](assets/example/) for a finished one-domain run with fictional data.
 
 ## Guardrails
 - **These outputs describe how an organization is defended.** Remind the user to store them as confidential and never in a public repository. Use role names or initials if people's names aren't needed.

@@ -31,7 +31,7 @@ The focus is on real day-to-day security work: triaging alerts, running incident
 | [security-control-review](skills/security-control-review/) | 🏛️ Governance & Review | Assess a proposed control, policy, or change against a risk framework and produce a decision memo. |
 | [cmmi-maturity-assessment](skills/cmmi-maturity-assessment/) | 📈 Program & Process Maturity | Adaptive, evidence-based CMMI v2.0 maturity rating of a process or program, with a polished HTML scorecard and roadmap to the next level. |
 | [cyber-program-navigator](skills/cyber-program-navigator/) | 📈 Program & Process Maturity | Five-phase, evidence-first assessment of a whole security program against NIST CSF 2.0 + CIS v8 — target-state, health dashboard, and prioritized roadmap. |
-| [architecture-to-operations](skills/architecture-to-operations/) | 🏛️ Governance & Review | Write a security architecture document one domain at a time, then turn each control into an ownership calendar with owners, hours, and evidence. Feeds the program health dashboard. |
+| [architecture-to-operations](skills/architecture-to-operations/) | 🏛️ Governance & Review | Write a security architecture document one domain at a time, then turn each control into an ownership calendar with owners, success criteria, and evidence, and schedule the work sessions. Feeds the program health dashboard. |
 | [grc-program](skills/grc-program/) | 🏛️ Governance & Review | Run risks, policies, exceptions, obligations, and findings as linked records with logged human decisions. Feeds the dashboard and ownership calendar. Real data stays on company systems. |
 
 ## Agents
@@ -39,6 +39,7 @@ The focus is on real day-to-day security work: triaging alerts, running incident
 | Agent | What it does |
 |-------|--------------|
 | [grc-watch](agents/grc-watch.md) | Read-only weekly GRC review. Ranks what needs attention and drafts next steps. It can't edit records, run commands, or send messages. |
+| [ops-scheduler](agents/ops-scheduler.md) | Plans the team's security work from the ownership calendar: sessions, owners, success criteria, and evidence. Proposes only; a person approves before anything is booked. |
 
 > **Company data stays on company systems.** Don't commit real risk registers, dashboards, architecture documents, or session files here. Everything in this repo is fictional.
 
@@ -69,8 +70,9 @@ AI-Cybersecurity-Skills/
 ├── .github/
 │   └── workflows/
 │       └── validate-skills.yml   ← lints every SKILL.md on push/PR
-├── agents/                       ← read-only agent definitions
-│   └── grc-watch.md
+├── agents/                       ← agent definitions
+│   ├── grc-watch.md
+│   └── ops-scheduler.md
 └── skills/
     ├── _template/                ← copy this to start a new skill
     │   └── SKILL.md

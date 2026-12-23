@@ -2,7 +2,7 @@
 
 **Fictional example data** · As of 2026-12-22 · 9 recurring tasks
 
-Approved: Identity (Security Manager, 2026-10-01)
+Approved: Identity (Security Manager, 2026-12-22)
 
 ## Needs a decision
 
@@ -25,53 +25,53 @@ Approved: Identity (Security Manager, 2026-10-01)
 
 **Analyst**
 
-| ID | Task | Owner | Next due | Hours | Evidence |
-|---|---|---|---|---|---|
-| IAM-02-T1 | Review users and devices without MFA | Security Analyst | 2027-01-10 | 2 | MFA coverage report and list of gaps |
-| IAM-04-T2 | Spot-check that 10 leavers were disabled within 24 hours | Security Analyst | 2027-01-15 | 1 | Sample with leave and disable times |
+| ID | Task | Owner | Next due | Hours | Done when | Evidence |
+|---|---|---|---|---|---|---|
+| IAM-02-T1 | Review users and devices without MFA | Security Analyst | 2027-01-10 | 2 | Every user without MFA has an approved exception or a fix date; The count of users without MFA is recorded and compared with last month | MFA coverage report and list of gaps |
+| IAM-04-T2 | Spot-check that 10 leavers were disabled within 24 hours | Security Analyst | 2027-01-15 | 1 | All 10 sampled accounts were disabled within 24 hours of the leave time; Any miss has a cause and a fix owner | Sample with leave and disable times |
 
 **Partner teams**
 
-| ID | Task | Owner | Next due | Hours | Evidence |
-|---|---|---|---|---|---|
-| IAM-04-T1 | Confirm the monthly leaver list, including contractors | HR Operations Lead | 2027-01-05 | 1 | Confirmed leaver list |
+| ID | Task | Owner | Next due | Hours | Done when | Evidence |
+|---|---|---|---|---|---|---|
+| IAM-04-T1 | Confirm the monthly leaver list, including contractors | HR Operations Lead | 2027-01-05 | 1 | The list covers all employees and contractors who left last month; HR confirms it in writing | Confirmed leaver list |
 
 ### Quarterly
 
 **Analyst**
 
-| ID | Task | Owner | Next due | Hours | Evidence |
-|---|---|---|---|---|---|
-| IAM-03-T1 | Review all admin role members and remove unneeded access | Security Analyst | 2027-01-05 | 4 | Signed-off review listing removals |
+| ID | Task | Owner | Next due | Hours | Done when | Evidence |
+|---|---|---|---|---|---|---|
+| IAM-03-T1 | Review all admin role members and remove unneeded access | Security Analyst | 2027-01-05 | 4 | Every admin role member has a business reason dated this quarter; Access without a reason is removed, and the removal is confirmed in the admin console | Signed-off review listing removals |
 
 **Engineer**
 
-| ID | Task | Owner | Next due | Hours | Evidence |
-|---|---|---|---|---|---|
-| IAM-01-T1 | Compare the app inventory to the single sign-on list | Identity Engineer | 2027-01-15 | 3 | Comparison list with a decision for each unconnected app |
+| ID | Task | Owner | Next due | Hours | Done when | Evidence |
+|---|---|---|---|---|---|---|
+| IAM-01-T1 | Compare the app inventory to the single sign-on list | Identity Engineer | 2027-01-15 | 3 | Every app in the inventory is marked connected, exempt, or has a connection date; Each exempt app has a named approver | Comparison list with a decision for each unconnected app |
 
 **Manager**
 
-| ID | Task | Owner | Next due | Hours | Evidence |
-|---|---|---|---|---|---|
-| IAM-02-T2 | Re-approve or remove each MFA exception | Security Manager | 2027-01-08 | 1 | Exception list with decisions and expiry dates |
+| ID | Task | Owner | Next due | Hours | Done when | Evidence |
+|---|---|---|---|---|---|---|
+| IAM-02-T2 | Re-approve or remove each MFA exception | Security Manager | 2027-01-08 | 1 | Every exception is re-approved with a new expiry date, or removed; No exception is past its expiry date | Exception list with decisions and expiry dates |
 
 ### Twice a year
 
 **Engineer**
 
-| ID | Task | Owner | Next due | Hours | Evidence |
-|---|---|---|---|---|---|
-| IAM-06-T1 | Test emergency sign-in and confirm the alert fires | Identity Engineer | 2026-12-01 | 2 | Test record with alert time |
-| IAM-05-T1 | Review service account owners, access, and secret age | **No owner** | 2027-01-20 | 6 | Updated inventory with removals |
+| ID | Task | Owner | Next due | Hours | Done when | Evidence |
+|---|---|---|---|---|---|---|
+| IAM-06-T1 | Test emergency sign-in and confirm the alert fires | Identity Engineer | 2026-12-01 | 2 | Emergency sign-in works from outside the normal sign-in path; The alert reaches the on-call person within 15 minutes | Test record with alert time |
+| IAM-05-T1 | Review service account owners, access, and secret age | **No owner** | 2027-01-20 | 6 | Every service account has a named owner and a stated purpose; Secrets older than the policy limit are rotated or have an approved exception | Updated inventory with removals |
 
 ### When something changes
 
 **Manager**
 
-| ID | Task | Owner | Next due | Hours | Evidence |
-|---|---|---|---|---|---|
-| IAM-03-T2 | Approve new admin role assignments | Security Manager | On change | 0.5 | Approved access request |
+| ID | Task | Owner | Next due | Hours | Done when | Evidence |
+|---|---|---|---|---|---|---|
+| IAM-03-T2 | Approve new admin role assignments | Security Manager | On change | 0.5 | The request names the role, the reason, and an end date; Approval is recorded before access is granted | Approved access request |
 
 ## Next 12 months
 
