@@ -50,7 +50,9 @@
 | RC.RP | Incident Recovery Plan Execution |
 | RC.CO | Incident Recovery Communication |
 
-## CSF 2.0 Tiers (for target-setting per function)
+## CSF 2.0 Tiers (background only)
+Tiers describe the rigor of risk governance. They are not scores; targets use the 0–3 scale in `scoring-model.md`.
+
 1. **Partial** — ad hoc, reactive, little org-wide awareness.
 2. **Risk-Informed** — risk practices exist but aren't standardized org-wide.
 3. **Repeatable** — formal policies, consistently applied, updated on change.
