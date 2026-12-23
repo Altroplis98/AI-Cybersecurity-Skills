@@ -1,0 +1,64 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//architecture-to-operations//schedule//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:35372cdf1e7b2e471b38d53fdfb9b827@ops-schedule
+DTSTAMP:20261223T172926Z
+DTSTART:20261231T150000Z
+DTEND:20261231T170000Z
+SUMMARY:Security work: IAM-03-T1 Review all admin role members and remove 
+ unneeded access (part 1 of 2)
+DESCRIPTION:IAM-03-T1 Review all admin role members and remove unneeded ac
+ cess (part 1 of 2)\nOwner: Security Analyst\nDue: 2027-01-05\nDone when:\
+ n[ ] Every admin role member has a business reason dated this quarter\n[ 
+ ] Access without a reason is removed\, and the removal is confirmed in th
+ e admin console\nEvidence to save: Signed-off review listing removals
+CLASS:PRIVATE
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:144e558e976aeff21e6e133a0504f7a9@ops-schedule
+DTSTAMP:20261223T172926Z
+DTSTART:20270104T150000Z
+DTEND:20270104T170000Z
+SUMMARY:Security work: IAM-03-T1 Review all admin role members and remove 
+ unneeded access (part 2 of 2)
+DESCRIPTION:IAM-03-T1 Review all admin role members and remove unneeded ac
+ cess (part 2 of 2)\nOwner: Security Analyst\nDue: 2027-01-05\nDone when:\
+ n[ ] Every admin role member has a business reason dated this quarter\n[ 
+ ] Access without a reason is removed\, and the removal is confirmed in th
+ e admin console\nEvidence to save: Signed-off review listing removals
+CLASS:PRIVATE
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:a3c92fb3ea59419c0d8c154264c46db3@ops-schedule
+DTSTAMP:20261223T172926Z
+DTSTART:20270108T150000Z
+DTEND:20270108T170000Z
+SUMMARY:Security work: IAM-02-T1 Review users and devices without MFA
+DESCRIPTION:IAM-02-T1 Review users and devices without MFA\nOwner: Securit
+ y Analyst\nDue: 2027-01-10\nDone when:\n[ ] Every user without MFA has an
+  approved exception or a fix date\n[ ] The count of users without MFA is 
+ recorded and compared with last month\nEvidence to save: MFA coverage rep
+ ort and list of gaps
+CLASS:PRIVATE
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:d750e8ba2b39bd2609ba3354a0bfe16f@ops-schedule
+DTSTAMP:20261223T172926Z
+DTSTART:20270114T150000Z
+DTEND:20270114T160000Z
+SUMMARY:Security work: IAM-04-T2 Spot-check that 10 leavers were disabled 
+ within 24 hours
+DESCRIPTION:IAM-04-T2 Spot-check that 10 leavers were disabled within 24 h
+ ours\nOwner: Security Analyst\nDue: 2027-01-15\nDone when:\n[ ] All 10 sa
+ mpled accounts were disabled within 24 hours of the leave time\n[ ] Any m
+ iss has a cause and a fix owner\nEvidence to save: Sample with leave and 
+ disable times
+CLASS:PRIVATE
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

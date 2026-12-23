@@ -32,6 +32,17 @@ For each control, ask: **"If nobody touched this for a year, how would it fail?"
 
 The person who runs a control shouldn't be the only one confirming it works. On a small team, have someone else spot-check the evidence.
 
+## Good success criteria
+They say what must be true for the work to count as done. Someone who didn't do the work should be able to answer each one yes or no.
+
+| Weak | Strong |
+|---|---|
+| Reviewed admin accounts | Every admin role member has a business reason dated this quarter, and accounts without one are removed |
+| Tested the backup | The finance database restored to a separate server within 4 hours, and the owner confirmed the data |
+| Looked at firewall rules | Every any-any rule is removed or has an approved exception with an expiry date |
+
+Criteria say what "done" means. Evidence proves it. Use 2 or 3 criteria per task. Changing them voids the domain's approval, because it changes what was agreed.
+
 ## Good evidence
 It shows **what was checked, when, by whom, and the result.** "Reviewed firewall" isn't evidence. "Rule export dated April 3, 4 rules removed, signed by the network lead" is.
 

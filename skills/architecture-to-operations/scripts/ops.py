@@ -130,6 +130,11 @@ def check(st, domain=None, program=False):
             err.append(f"{i}: unknown tier {t.get('tier')!r}")
         if not isinstance(t.get("hours"), (int, float)) or t["hours"] <= 0:
             err.append(f"{i}: hours must be more than 0")
+        sc = t.get("success_criteria")
+        if sc is None or sc == []:
+            warn.append(f"{i}: no success criteria, so it can't be scheduled")
+        elif not isinstance(sc, list) or not all(isinstance(x, str) and x.strip() for x in sc):
+            err.append(f"{i}: success_criteria must be a list of sentences")
         if not (t.get("evidence") or "").strip():
             err.append(f"{i}: no evidence defined")
         if t.get("frequency") != "on-change":
@@ -279,8 +284,8 @@ def make_calendar(st, out, today):
         for tier, tl in TIERS.items():
             mine = sorted((t for t in group if t["tier"] == tier), key=lambda t: (t.get("next_due") or "", t["id"]))
             if mine:
-                L += ["", f"**{tl}**", "", "| ID | Task | Owner | Next due | Hours | Evidence |", "|---|---|---|---|---|---|"]
-                L += [f"| {t['id']} | {md(t['name'])} | {md(own(t))} | {t.get('next_due') or 'On change'} | {t['hours']} | {md(t['evidence'])} |" for t in mine]
+                L += ["", f"**{tl}**", "", "| ID | Task | Owner | Next due | Hours | Done when | Evidence |", "|---|---|---|---|---|---|---|"]
+                L += [f"| {t['id']} | {md(t['name'])} | {md(own(t))} | {t.get('next_due') or 'On change'} | {t['hours']} | {md('; '.join(t.get('success_criteria') or []) or '**Not defined**')} | {md(t['evidence'])} |" for t in mine]
     L += ["", "## Next 12 months", "", "Monthly and less frequent tasks, plus one-time GRC items. Overdue work appears in the current month.", "", "| Month | Due |", "|---|---|"]
     first = today.replace(day=1)
     due = {add_months(first, i): [] for i in range(12)}
@@ -303,14 +308,14 @@ def make_calendar(st, out, today):
     pathlib.Path(out + ".md").write_text("\n".join(L) + "\n", encoding="utf-8")
     with open(out + ".csv", "w", newline="", encoding="utf-8-sig") as fh:
         w = csv.writer(fh)
-        w.writerow(["Frequency", "Role", "Task ID", "Task", "Controls", "Domain", "Owner", "Next due", "Overdue", "Hours each", "Hours per month", "Evidence"])
+        w.writerow(["Frequency", "Role", "Task ID", "Task", "Controls", "Domain", "Owner", "Next due", "Overdue", "Hours each", "Hours per month", "Evidence", "Success criteria"])
         for t in sorted(use, key=lambda t: (list(FREQ).index(t["frequency"]), list(TIERS).index(t["tier"]), t.get("next_due") or "")):
             w.writerow(map(cell, [FREQ[t["frequency"]][0], TIERS[t["tier"]], t["id"], t["name"], " ".join(t["control_ids"]),
                                   DOMAINS[dom[t["control_ids"][0]]][1], t.get("owner") or "NO OWNER", t.get("next_due") or "",
-                                  "Yes" if t in late else "", t["hours"], round(hours_month(t), 2), t["evidence"]]))
+                                  "Yes" if t in late else "", t["hours"], round(hours_month(t), 2), t["evidence"], "; ".join(t.get("success_criteria") or []) or "NOT DEFINED"]))
         for g in grc:
             w.writerow(map(cell, ["One time", TIERS[g["tier"]], g["id"], g["name"], " ".join(g["control_ids"]), "GRC", g["owner"] or "NO OWNER", g["due"],
-                                  "Yes" if date(g["due"]) < today else "", g["hours"], "", "Decision, review, or closure logged in the GRC record"]))
+                                  "Yes" if date(g["due"]) < today else "", g["hours"], "", "Decision, review, or closure logged in the GRC record", "See the GRC record"]))
     print(f"Wrote {out}.md and {out}.csv" + (f". Left out (not approved): {', '.join(waiting)}" if waiting else ""))
 
 

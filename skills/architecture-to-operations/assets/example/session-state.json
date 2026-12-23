@@ -1012,8 +1012,8 @@
       {
         "domain": "identity",
         "approved_by": "Security Manager",
-        "date": "2026-10-01",
-        "fingerprint": "403c10e2112245d8"
+        "date": "2026-12-22",
+        "fingerprint": "1e03b16c8d3317d7"
       }
     ],
     "tasks": [
@@ -1027,6 +1027,10 @@
         "tier": "engineer",
         "frequency": "quarterly",
         "hours": 3,
+        "success_criteria": [
+          "Every app in the inventory is marked connected, exempt, or has a connection date",
+          "Each exempt app has a named approver"
+        ],
         "evidence": "Comparison list with a decision for each unconnected app",
         "next_due": "2027-01-15",
         "status": "active"
@@ -1041,6 +1045,10 @@
         "tier": "analyst",
         "frequency": "monthly",
         "hours": 2,
+        "success_criteria": [
+          "Every user without MFA has an approved exception or a fix date",
+          "The count of users without MFA is recorded and compared with last month"
+        ],
         "evidence": "MFA coverage report and list of gaps",
         "next_due": "2027-01-10",
         "status": "active"
@@ -1055,6 +1063,10 @@
         "tier": "manager",
         "frequency": "quarterly",
         "hours": 1,
+        "success_criteria": [
+          "Every exception is re-approved with a new expiry date, or removed",
+          "No exception is past its expiry date"
+        ],
         "evidence": "Exception list with decisions and expiry dates",
         "next_due": "2027-01-08",
         "status": "active"
@@ -1069,6 +1081,10 @@
         "tier": "analyst",
         "frequency": "quarterly",
         "hours": 4,
+        "success_criteria": [
+          "Every admin role member has a business reason dated this quarter",
+          "Access without a reason is removed, and the removal is confirmed in the admin console"
+        ],
         "evidence": "Signed-off review listing removals",
         "next_due": "2027-01-05",
         "status": "active"
@@ -1083,6 +1099,10 @@
         "tier": "manager",
         "frequency": "on-change",
         "hours": 0.5,
+        "success_criteria": [
+          "The request names the role, the reason, and an end date",
+          "Approval is recorded before access is granted"
+        ],
         "evidence": "Approved access request",
         "next_due": null,
         "status": "active"
@@ -1097,6 +1117,10 @@
         "tier": "partner",
         "frequency": "monthly",
         "hours": 1,
+        "success_criteria": [
+          "The list covers all employees and contractors who left last month",
+          "HR confirms it in writing"
+        ],
         "evidence": "Confirmed leaver list",
         "next_due": "2027-01-05",
         "status": "active"
@@ -1111,6 +1135,10 @@
         "tier": "analyst",
         "frequency": "monthly",
         "hours": 1,
+        "success_criteria": [
+          "All 10 sampled accounts were disabled within 24 hours of the leave time",
+          "Any miss has a cause and a fix owner"
+        ],
         "evidence": "Sample with leave and disable times",
         "next_due": "2027-01-15",
         "status": "active"
@@ -1125,6 +1153,10 @@
         "tier": "engineer",
         "frequency": "semiannual",
         "hours": 6,
+        "success_criteria": [
+          "Every service account has a named owner and a stated purpose",
+          "Secrets older than the policy limit are rotated or have an approved exception"
+        ],
         "evidence": "Updated inventory with removals",
         "next_due": "2027-01-20",
         "status": "active"
@@ -1139,6 +1171,10 @@
         "tier": "engineer",
         "frequency": "semiannual",
         "hours": 2,
+        "success_criteria": [
+          "Emergency sign-in works from outside the normal sign-in path",
+          "The alert reaches the on-call person within 15 minutes"
+        ],
         "evidence": "Test record with alert time",
         "next_due": "2026-12-01",
         "status": "active"
@@ -1217,6 +1253,14 @@
         "result": "fail",
         "evidence_ref": "leaver-check-2026-12.xlsx"
       }
-    ]
+    ],
+    "scheduling": {
+      "timezone": "America/Chicago",
+      "no_work_dates": [
+        "2026-12-24",
+        "2026-12-25",
+        "2027-01-01"
+      ]
+    }
   }
 }

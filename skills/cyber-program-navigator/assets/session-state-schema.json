@@ -591,6 +591,14 @@
                 "exclusiveMinimum": 0,
                 "description": "Hours each time"
               },
+              "success_criteria": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                },
+                "description": "What must be true for the work to count as done. Each one can be answered yes or no. Needed before the task can be scheduled"
+              },
               "evidence": {
                 "type": "string",
                 "description": "What proves it was done"
@@ -653,6 +661,95 @@
               },
               "evidence_ref": {
                 "type": "string"
+              }
+            }
+          }
+        },
+        "scheduling": {
+          "type": "object",
+          "description": "Settings for schedule.py. timezone is required to schedule",
+          "properties": {
+            "timezone": {
+              "type": "string",
+              "description": "IANA name, such as America/Chicago"
+            },
+            "work_start": {
+              "type": "string",
+              "description": "HH:MM"
+            },
+            "work_end": {
+              "type": "string",
+              "description": "HH:MM"
+            },
+            "lunch_start": {
+              "type": "string",
+              "description": "HH:MM"
+            },
+            "lunch_end": {
+              "type": "string",
+              "description": "HH:MM"
+            },
+            "max_session_hours": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "max_hours_per_day": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "no_work_dates": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "date"
+              },
+              "description": "Holidays and shutdowns"
+            }
+          }
+        },
+        "sessions": {
+          "type": "array",
+          "description": "Work sessions approved with schedule.py book. A session isn't proof the work was done",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "work_id",
+              "due",
+              "owner",
+              "start",
+              "end",
+              "approved_by"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "work_id": {
+                "type": "string",
+                "description": "Task ID or GRC record ID"
+              },
+              "due": {
+                "type": "string",
+                "format": "date"
+              },
+              "owner": {
+                "type": "string"
+              },
+              "start": {
+                "type": "string",
+                "description": "Local time"
+              },
+              "end": {
+                "type": "string",
+                "description": "Local time"
+              },
+              "approved_by": {
+                "type": "string"
+              },
+              "approved_on": {
+                "type": "string",
+                "format": "date"
               }
             }
           }
