@@ -1,0 +1,1221 @@
+{
+  "meta": {
+    "schema_version": "2.0",
+    "org_alias": "Larkspur Outfitters (fictional)",
+    "assessor": "Sample Assessor",
+    "as_of_date": "2026-12-22",
+    "assessment_version": 1,
+    "frameworks": {
+      "csf": "NIST CSF 2.0",
+      "cis": "CIS Controls v8",
+      "implementation_group": "IG2"
+    }
+  },
+  "target_profile": {
+    "GV": {
+      "target_score": 3,
+      "rationale": "Sample",
+      "drivers": [
+        "insurance"
+      ]
+    },
+    "ID": {
+      "target_score": 3,
+      "rationale": "Sample",
+      "drivers": [
+        "insurance"
+      ]
+    },
+    "PR": {
+      "target_score": 3,
+      "rationale": "Sample",
+      "drivers": [
+        "insurance"
+      ]
+    },
+    "DE": {
+      "target_score": 3,
+      "rationale": "Sample",
+      "drivers": [
+        "insurance"
+      ]
+    },
+    "RS": {
+      "target_score": 3,
+      "rationale": "Sample",
+      "drivers": [
+        "insurance"
+      ]
+    },
+    "RC": {
+      "target_score": 2,
+      "rationale": "Sample",
+      "drivers": [
+        "insurance"
+      ]
+    }
+  },
+  "context": {
+    "industry": "Outdoor retail",
+    "org_size": "600 staff",
+    "it_footprint": "Cloud, 22 stores",
+    "crown_jewels": [
+      "Online store",
+      "Customer data",
+      "Payment systems"
+    ],
+    "team": "1 manager, 1 engineer, 1 analyst",
+    "roadmap_horizon_months": 12
+  },
+  "evidence_register": [
+    {
+      "type": "artifact",
+      "name": "MFA coverage report",
+      "doc_date": "2026-09-30",
+      "owner": "Identity Engineer",
+      "review_cadence": "monthly",
+      "informs": [
+        "PR.AA",
+        "6.3"
+      ],
+      "quality": "high"
+    },
+    {
+      "type": "artifact",
+      "name": "Review all admin role members and remove unneeded access: admin-review-2026-Q4.pdf",
+      "doc_date": "2026-10-04",
+      "owner": "Security Analyst",
+      "review_cadence": "quarterly",
+      "informs": [
+        "5.4",
+        "6.1",
+        "6.2",
+        "PR.AA"
+      ],
+      "quality": "high",
+      "source_completion": "IAM-03-T1@2026-10-04"
+    },
+    {
+      "type": "artifact",
+      "name": "Review users and devices without MFA: mfa-coverage-2026-10.csv",
+      "doc_date": "2026-10-09",
+      "owner": "Security Analyst",
+      "review_cadence": "monthly",
+      "informs": [
+        "6.3",
+        "6.4",
+        "6.5",
+        "PR.AA"
+      ],
+      "quality": "high",
+      "source_completion": "IAM-02-T1@2026-10-09"
+    },
+    {
+      "type": "artifact",
+      "name": "Compare the app inventory to the single sign-on list: sso-comparison-2026-Q4.xlsx",
+      "doc_date": "2026-10-21",
+      "owner": "Identity Engineer",
+      "review_cadence": "quarterly",
+      "informs": [
+        "6.7",
+        "PR.AA"
+      ],
+      "quality": "high",
+      "source_completion": "IAM-01-T1@2026-10-21"
+    },
+    {
+      "type": "artifact",
+      "name": "Review users and devices without MFA: mfa-coverage-2026-11.csv",
+      "doc_date": "2026-11-10",
+      "owner": "Security Analyst",
+      "review_cadence": "monthly",
+      "informs": [
+        "6.3",
+        "6.4",
+        "6.5",
+        "PR.AA"
+      ],
+      "quality": "high",
+      "source_completion": "IAM-02-T1@2026-11-10"
+    },
+    {
+      "type": "artifact",
+      "name": "Spot-check that 10 leavers were disabled within 24 hours: leaver-check-2026-11.xlsx",
+      "doc_date": "2026-11-13",
+      "owner": "Security Analyst",
+      "review_cadence": "monthly",
+      "informs": [
+        "5.3",
+        "6.2",
+        "PR.AA"
+      ],
+      "quality": "high",
+      "source_completion": "IAM-04-T2@2026-11-13"
+    },
+    {
+      "type": "artifact",
+      "name": "Confirm the monthly leaver list, including contractors: leavers-2026-11.pdf",
+      "doc_date": "2026-12-04",
+      "owner": "HR Operations Lead",
+      "review_cadence": "monthly",
+      "informs": [
+        "5.3",
+        "6.2",
+        "PR.AA"
+      ],
+      "quality": "high",
+      "source_completion": "IAM-04-T1@2026-12-04"
+    },
+    {
+      "type": "artifact",
+      "name": "Review users and devices without MFA: mfa-coverage-2026-12.csv",
+      "doc_date": "2026-12-09",
+      "owner": "Security Analyst",
+      "review_cadence": "monthly",
+      "informs": [
+        "6.3",
+        "6.4",
+        "6.5",
+        "PR.AA"
+      ],
+      "quality": "high",
+      "source_completion": "IAM-02-T1@2026-12-09"
+    }
+  ],
+  "stack_map": [
+    {
+      "domain": "Identity",
+      "tool": "Identity provider",
+      "coverage_pct": 96,
+      "owner": "Identity Engineer",
+      "shelfware": false
+    },
+    {
+      "domain": "Endpoint",
+      "tool": "Endpoint detection",
+      "coverage_pct": 91,
+      "owner": "Security Analyst",
+      "shelfware": false
+    },
+    {
+      "domain": "Logging",
+      "tool": "SIEM",
+      "coverage_pct": 55,
+      "owner": "Security Analyst",
+      "shelfware": false
+    },
+    {
+      "domain": "Data",
+      "tool": "Data loss prevention",
+      "coverage_pct": 15,
+      "owner": null,
+      "shelfware": true
+    }
+  ],
+  "assessment": {
+    "categories": [
+      {
+        "id": "GV.OC",
+        "current": 2,
+        "target": 3,
+        "evidence_basis": "attestation",
+        "confidence": "attested",
+        "score_source": "direct"
+      },
+      {
+        "id": "GV.RM",
+        "current": 2,
+        "target": 3,
+        "evidence_basis": "attestation",
+        "confidence": "attested",
+        "score_source": "direct"
+      },
+      {
+        "id": "GV.RR",
+        "current": 2,
+        "target": 3,
+        "evidence_basis": "attestation",
+        "confidence": "attested",
+        "score_source": "direct"
+      },
+      {
+        "id": "GV.PO",
+        "current": 2,
+        "target": 3,
+        "evidence_basis": "artifact",
+        "confidence": "evidence-backed",
+        "score_source": "direct"
+      },
+      {
+        "id": "GV.OV",
+        "current": 1,
+        "target": 3,
+        "evidence_basis": "attestation",
+        "confidence": "attested",
+        "score_source": "direct"
+      },
+      {
+        "id": "GV.SC",
+        "current": 1,
+        "target": 3,
+        "evidence_basis": "attestation",
+        "confidence": "attested",
+        "score_source": "direct"
+      },
+      {
+        "id": "ID.AM",
+        "current": 2.2,
+        "target": 3,
+        "evidence_basis": "artifact",
+        "confidence": "evidence-backed",
+        "score_source": "cis-rollup"
+      },
+      {
+        "id": "ID.RA",
+        "current": 1.5,
+        "target": 3,
+        "evidence_basis": "attestation",
+        "confidence": "attested",
+        "score_source": "cis-rollup"
+      },
+      {
+        "id": "ID.IM",
+        "current": 1,
+        "target": 3,
+        "evidence_basis": "attestation",
+        "confidence": "attested",
+        "score_source": "direct"
+      },
+      {
+        "id": "PR.AA",
+        "current": 2.3,
+        "target": 3,
+        "evidence_basis": "artifact",
+        "confidence": "evidence-backed",
+        "score_source": "cis-rollup"
+      },
+      {
+        "id": "PR.AT",
+        "current": 2.6,
+        "target": 3,
+        "evidence_basis": "artifact",
+        "confidence": "evidence-backed",
+        "score_source": "cis-rollup"
+      },
+      {
+        "id": "PR.DS",
+        "current": 1.8,
+        "target": 3,
+        "evidence_basis": "attestation",
+        "confidence": "attested",
+        "score_source": "cis-rollup"
+      },
+      {
+        "id": "PR.PS",
+        "current": 2.1,
+        "target": 3,
+        "evidence_basis": "artifact",
+        "confidence": "evidence-backed",
+        "score_source": "cis-rollup"
+      },
+      {
+        "id": "PR.IR",
+        "current": 3,
+        "target": 3,
+        "evidence_basis": "artifact",
+        "confidence": "evidence-backed",
+        "score_source": "direct"
+      },
+      {
+        "id": "DE.CM",
+        "current": 1.7,
+        "target": 3,
+        "evidence_basis": "artifact",
+        "confidence": "evidence-backed",
+        "score_source": "cis-rollup"
+      },
+      {
+        "id": "DE.AE",
+        "current": 1,
+        "target": 3,
+        "evidence_basis": "attestation",
+        "confidence": "attested",
+        "score_source": "direct"
+      },
+      {
+        "id": "RS.MA",
+        "current": 2,
+        "target": 3,
+        "evidence_basis": "artifact",
+        "confidence": "evidence-backed",
+        "score_source": "direct"
+      },
+      {
+        "id": "RS.AN",
+        "current": 2,
+        "target": 3,
+        "evidence_basis": "attestation",
+        "confidence": "attested",
+        "score_source": "direct"
+      },
+      {
+        "id": "RS.CO",
+        "current": null,
+        "target": 3,
+        "evidence_basis": "attestation",
+        "confidence": "unknown",
+        "score_source": "direct"
+      },
+      {
+        "id": "RS.MI",
+        "current": 2,
+        "target": 3,
+        "evidence_basis": "attestation",
+        "confidence": "attested",
+        "score_source": "direct"
+      },
+      {
+        "id": "RC.RP",
+        "current": 1,
+        "target": 2,
+        "evidence_basis": "attestation",
+        "confidence": "attested",
+        "score_source": "direct"
+      },
+      {
+        "id": "RC.CO",
+        "current": 1,
+        "target": 2,
+        "evidence_basis": "attestation",
+        "confidence": "attested",
+        "score_source": "direct"
+      }
+    ],
+    "cis_safeguards": [
+      {
+        "control": 1,
+        "safeguard": "1.1",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 1,
+        "safeguard": "1.2",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 2,
+        "safeguard": "2.1",
+        "score": 2,
+        "status": "partial",
+        "ig": "IG1"
+      },
+      {
+        "control": 2,
+        "safeguard": "2.2",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 2,
+        "safeguard": "2.3",
+        "score": 1,
+        "status": "partial",
+        "ig": "IG1"
+      },
+      {
+        "control": 3,
+        "safeguard": "3.1",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 3,
+        "safeguard": "3.2",
+        "score": 2,
+        "status": "partial",
+        "ig": "IG1"
+      },
+      {
+        "control": 3,
+        "safeguard": "3.3",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 3,
+        "safeguard": "3.4",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 3,
+        "safeguard": "3.5",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 3,
+        "safeguard": "3.6",
+        "score": 2,
+        "status": "partial",
+        "ig": "IG1"
+      },
+      {
+        "control": 4,
+        "safeguard": "4.1",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 4,
+        "safeguard": "4.2",
+        "score": 1,
+        "status": "partial",
+        "ig": "IG1"
+      },
+      {
+        "control": 4,
+        "safeguard": "4.3",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 4,
+        "safeguard": "4.4",
+        "score": 2,
+        "status": "partial",
+        "ig": "IG1"
+      },
+      {
+        "control": 4,
+        "safeguard": "4.5",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 4,
+        "safeguard": "4.6",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 4,
+        "safeguard": "4.7",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 5,
+        "safeguard": "5.1",
+        "score": 2,
+        "status": "partial",
+        "ig": "IG1"
+      },
+      {
+        "control": 5,
+        "safeguard": "5.2",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 5,
+        "safeguard": "5.3",
+        "score": 1,
+        "status": "partial",
+        "ig": "IG1"
+      },
+      {
+        "control": 5,
+        "safeguard": "5.4",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 6,
+        "safeguard": "6.1",
+        "score": 2,
+        "status": "partial",
+        "ig": "IG1"
+      },
+      {
+        "control": 6,
+        "safeguard": "6.2",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 6,
+        "safeguard": "6.3",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 6,
+        "safeguard": "6.4",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 6,
+        "safeguard": "6.5",
+        "score": 2,
+        "status": "partial",
+        "ig": "IG1"
+      },
+      {
+        "control": 7,
+        "safeguard": "7.1",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 7,
+        "safeguard": "7.2",
+        "score": 1,
+        "status": "partial",
+        "ig": "IG1"
+      },
+      {
+        "control": 7,
+        "safeguard": "7.3",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 7,
+        "safeguard": "7.4",
+        "score": 2,
+        "status": "partial",
+        "ig": "IG1"
+      },
+      {
+        "control": 8,
+        "safeguard": "8.1",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 8,
+        "safeguard": "8.2",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 8,
+        "safeguard": "8.3",
+        "score": 0,
+        "status": "not-implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 9,
+        "safeguard": "9.1",
+        "score": 2,
+        "status": "partial",
+        "ig": "IG1"
+      },
+      {
+        "control": 9,
+        "safeguard": "9.2",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 10,
+        "safeguard": "10.1",
+        "score": 1,
+        "status": "partial",
+        "ig": "IG1"
+      },
+      {
+        "control": 10,
+        "safeguard": "10.2",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 10,
+        "safeguard": "10.3",
+        "score": 2,
+        "status": "partial",
+        "ig": "IG1"
+      },
+      {
+        "control": 11,
+        "safeguard": "11.1",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 11,
+        "safeguard": "11.2",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 11,
+        "safeguard": "11.3",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 11,
+        "safeguard": "11.4",
+        "score": 2,
+        "status": "partial",
+        "ig": "IG1"
+      },
+      {
+        "control": 12,
+        "safeguard": "12.1",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 14,
+        "safeguard": "14.1",
+        "score": 1,
+        "status": "partial",
+        "ig": "IG1"
+      },
+      {
+        "control": 14,
+        "safeguard": "14.2",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 14,
+        "safeguard": "14.3",
+        "score": 2,
+        "status": "partial",
+        "ig": "IG1"
+      },
+      {
+        "control": 14,
+        "safeguard": "14.4",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 14,
+        "safeguard": "14.5",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 14,
+        "safeguard": "14.6",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 14,
+        "safeguard": "14.7",
+        "score": 2,
+        "status": "partial",
+        "ig": "IG1"
+      },
+      {
+        "control": 14,
+        "safeguard": "14.8",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 15,
+        "safeguard": "15.1",
+        "score": 0,
+        "status": "not-implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 17,
+        "safeguard": "17.1",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 17,
+        "safeguard": "17.2",
+        "score": 2,
+        "status": "partial",
+        "ig": "IG1"
+      },
+      {
+        "control": 17,
+        "safeguard": "17.3",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG1"
+      },
+      {
+        "control": 5,
+        "safeguard": "5.5",
+        "score": 1,
+        "status": "partial",
+        "ig": "IG2"
+      },
+      {
+        "control": 5,
+        "safeguard": "5.6",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG2"
+      },
+      {
+        "control": 6,
+        "safeguard": "6.6",
+        "score": 2,
+        "status": "partial",
+        "ig": "IG2"
+      },
+      {
+        "control": 6,
+        "safeguard": "6.7",
+        "score": 3,
+        "status": "implemented",
+        "ig": "IG2"
+      }
+    ]
+  },
+  "gaps": [
+    {
+      "category": "DE.AE",
+      "delta": 2,
+      "critical": true,
+      "theme": "detection"
+    },
+    {
+      "category": "GV.SC",
+      "delta": 2,
+      "critical": true,
+      "theme": "vendors"
+    }
+  ],
+  "roadmap": [
+    {
+      "name": "Just-in-time admin access",
+      "moves": [
+        "PR.AA"
+      ],
+      "score_movement": "PR.AA 2.3 → 3",
+      "horizon": "foundational",
+      "effort": "M",
+      "cost_band": "$$"
+    },
+    {
+      "name": "Close MFA gaps in stores",
+      "moves": [
+        "PR.AA"
+      ],
+      "score_movement": "PR.AA 2.3 → 2.6",
+      "horizon": "quick-win",
+      "effort": "S",
+      "cost_band": "$"
+    },
+    {
+      "name": "Vendor risk process",
+      "moves": [
+        "GV.SC"
+      ],
+      "score_movement": "GV.SC 1 → 3",
+      "horizon": "foundational",
+      "effort": "M",
+      "cost_band": "$$"
+    },
+    {
+      "name": "Around-the-clock detection",
+      "moves": [
+        "DE.AE"
+      ],
+      "score_movement": "DE.AE 1 → 3",
+      "horizon": "strategic",
+      "effort": "L",
+      "cost_band": "$$$"
+    }
+  ],
+  "controls": [
+    {
+      "id": "IAM-01",
+      "name": "Single sign-on for business apps",
+      "domain": "identity",
+      "status": "in-place",
+      "design": "All business apps sign in through the central identity provider.",
+      "owner": "Identity Engineer",
+      "csf": [
+        "PR.AA"
+      ],
+      "cis": [
+        "6.7"
+      ],
+      "drift": "New apps are bought and used without being connected.",
+      "roadmap_ref": null
+    },
+    {
+      "id": "IAM-02",
+      "name": "MFA for all users",
+      "domain": "identity",
+      "status": "partial",
+      "design": "All staff use MFA. 14 store devices still use a shared sign-in without it.",
+      "owner": "Identity Engineer",
+      "csf": [
+        "PR.AA"
+      ],
+      "cis": [
+        "6.3",
+        "6.4",
+        "6.5"
+      ],
+      "drift": "Exceptions pile up and never expire.",
+      "roadmap_ref": null
+    },
+    {
+      "id": "IAM-03",
+      "name": "Privileged access reviews",
+      "domain": "identity",
+      "status": "in-place",
+      "design": "Every admin role is reviewed and re-approved.",
+      "owner": "Security Manager",
+      "csf": [
+        "PR.AA"
+      ],
+      "cis": [
+        "5.4",
+        "6.1",
+        "6.2"
+      ],
+      "drift": "People change jobs and keep admin access.",
+      "roadmap_ref": null
+    },
+    {
+      "id": "IAM-04",
+      "name": "Leaver process",
+      "domain": "identity",
+      "status": "in-place",
+      "design": "Accounts are disabled within 24 hours of a leaver's last day.",
+      "owner": "HR Operations Lead",
+      "csf": [
+        "PR.AA"
+      ],
+      "cis": [
+        "5.3",
+        "6.2"
+      ],
+      "drift": "HR notices arrive late or miss contractors.",
+      "roadmap_ref": null
+    },
+    {
+      "id": "IAM-05",
+      "name": "Service account management",
+      "domain": "identity",
+      "status": "partial",
+      "design": "Service accounts are inventoried. About a third have no known owner.",
+      "owner": null,
+      "csf": [
+        "PR.AA",
+        "ID.AM"
+      ],
+      "cis": [
+        "5.5"
+      ],
+      "drift": "Unused accounts keep old secrets and broad access.",
+      "roadmap_ref": null
+    },
+    {
+      "id": "IAM-06",
+      "name": "Emergency access accounts",
+      "domain": "identity",
+      "status": "in-place",
+      "design": "Two sealed accounts bypass normal sign-in and raise an alert when used.",
+      "owner": "Identity Engineer",
+      "csf": [
+        "PR.AA",
+        "PR.IR"
+      ],
+      "cis": [
+        "5.1"
+      ],
+      "drift": "Credentials expire or the alert stops working, and nobody knows until an outage.",
+      "roadmap_ref": null
+    },
+    {
+      "id": "IAM-07",
+      "name": "Just-in-time admin access",
+      "domain": "identity",
+      "status": "planned",
+      "design": "Admin rights are granted on request and expire automatically.",
+      "owner": "Identity Engineer",
+      "csf": [
+        "PR.AA"
+      ],
+      "cis": [
+        "5.4",
+        "6.8"
+      ],
+      "drift": "",
+      "roadmap_ref": "Just-in-time admin access"
+    }
+  ],
+  "operations": {
+    "capacity": [
+      {
+        "tier": "analyst",
+        "hours_per_month": 5
+      },
+      {
+        "tier": "engineer",
+        "hours_per_month": 30
+      },
+      {
+        "tier": "manager",
+        "hours_per_month": 10
+      }
+    ],
+    "approvals": [
+      {
+        "domain": "identity",
+        "approved_by": "Security Manager",
+        "date": "2026-10-01",
+        "fingerprint": "403c10e2112245d8"
+      }
+    ],
+    "tasks": [
+      {
+        "id": "IAM-01-T1",
+        "control_ids": [
+          "IAM-01"
+        ],
+        "name": "Compare the app inventory to the single sign-on list",
+        "owner": "Identity Engineer",
+        "tier": "engineer",
+        "frequency": "quarterly",
+        "hours": 3,
+        "evidence": "Comparison list with a decision for each unconnected app",
+        "next_due": "2027-01-15",
+        "status": "active"
+      },
+      {
+        "id": "IAM-02-T1",
+        "control_ids": [
+          "IAM-02"
+        ],
+        "name": "Review users and devices without MFA",
+        "owner": "Security Analyst",
+        "tier": "analyst",
+        "frequency": "monthly",
+        "hours": 2,
+        "evidence": "MFA coverage report and list of gaps",
+        "next_due": "2027-01-10",
+        "status": "active"
+      },
+      {
+        "id": "IAM-02-T2",
+        "control_ids": [
+          "IAM-02"
+        ],
+        "name": "Re-approve or remove each MFA exception",
+        "owner": "Security Manager",
+        "tier": "manager",
+        "frequency": "quarterly",
+        "hours": 1,
+        "evidence": "Exception list with decisions and expiry dates",
+        "next_due": "2027-01-08",
+        "status": "active"
+      },
+      {
+        "id": "IAM-03-T1",
+        "control_ids": [
+          "IAM-03"
+        ],
+        "name": "Review all admin role members and remove unneeded access",
+        "owner": "Security Analyst",
+        "tier": "analyst",
+        "frequency": "quarterly",
+        "hours": 4,
+        "evidence": "Signed-off review listing removals",
+        "next_due": "2027-01-05",
+        "status": "active"
+      },
+      {
+        "id": "IAM-03-T2",
+        "control_ids": [
+          "IAM-03"
+        ],
+        "name": "Approve new admin role assignments",
+        "owner": "Security Manager",
+        "tier": "manager",
+        "frequency": "on-change",
+        "hours": 0.5,
+        "evidence": "Approved access request",
+        "next_due": null,
+        "status": "active"
+      },
+      {
+        "id": "IAM-04-T1",
+        "control_ids": [
+          "IAM-04"
+        ],
+        "name": "Confirm the monthly leaver list, including contractors",
+        "owner": "HR Operations Lead",
+        "tier": "partner",
+        "frequency": "monthly",
+        "hours": 1,
+        "evidence": "Confirmed leaver list",
+        "next_due": "2027-01-05",
+        "status": "active"
+      },
+      {
+        "id": "IAM-04-T2",
+        "control_ids": [
+          "IAM-04"
+        ],
+        "name": "Spot-check that 10 leavers were disabled within 24 hours",
+        "owner": "Security Analyst",
+        "tier": "analyst",
+        "frequency": "monthly",
+        "hours": 1,
+        "evidence": "Sample with leave and disable times",
+        "next_due": "2027-01-15",
+        "status": "active"
+      },
+      {
+        "id": "IAM-05-T1",
+        "control_ids": [
+          "IAM-05"
+        ],
+        "name": "Review service account owners, access, and secret age",
+        "owner": null,
+        "tier": "engineer",
+        "frequency": "semiannual",
+        "hours": 6,
+        "evidence": "Updated inventory with removals",
+        "next_due": "2027-01-20",
+        "status": "active"
+      },
+      {
+        "id": "IAM-06-T1",
+        "control_ids": [
+          "IAM-06"
+        ],
+        "name": "Test emergency sign-in and confirm the alert fires",
+        "owner": "Identity Engineer",
+        "tier": "engineer",
+        "frequency": "semiannual",
+        "hours": 2,
+        "evidence": "Test record with alert time",
+        "next_due": "2026-12-01",
+        "status": "active"
+      }
+    ],
+    "completions": [
+      {
+        "id": "IAM-03-T1@2026-10-04",
+        "task_id": "IAM-03-T1",
+        "due": "2026-10-05",
+        "completed": "2026-10-04",
+        "by": "Security Analyst",
+        "result": "pass",
+        "evidence_ref": "admin-review-2026-Q4.pdf"
+      },
+      {
+        "id": "IAM-02-T1@2026-10-09",
+        "task_id": "IAM-02-T1",
+        "due": "2026-10-10",
+        "completed": "2026-10-09",
+        "by": "Security Analyst",
+        "result": "pass",
+        "evidence_ref": "mfa-coverage-2026-10.csv"
+      },
+      {
+        "id": "IAM-01-T1@2026-10-21",
+        "task_id": "IAM-01-T1",
+        "due": "2026-10-15",
+        "completed": "2026-10-21",
+        "by": "Identity Engineer",
+        "result": "pass",
+        "evidence_ref": "sso-comparison-2026-Q4.xlsx"
+      },
+      {
+        "id": "IAM-02-T1@2026-11-10",
+        "task_id": "IAM-02-T1",
+        "due": "2026-11-10",
+        "completed": "2026-11-10",
+        "by": "Security Analyst",
+        "result": "pass",
+        "evidence_ref": "mfa-coverage-2026-11.csv"
+      },
+      {
+        "id": "IAM-04-T2@2026-11-13",
+        "task_id": "IAM-04-T2",
+        "due": "2026-11-15",
+        "completed": "2026-11-13",
+        "by": "Security Analyst",
+        "result": "pass",
+        "evidence_ref": "leaver-check-2026-11.xlsx"
+      },
+      {
+        "id": "IAM-04-T1@2026-12-04",
+        "task_id": "IAM-04-T1",
+        "due": "2026-12-05",
+        "completed": "2026-12-04",
+        "by": "HR Operations Lead",
+        "result": "pass",
+        "evidence_ref": "leavers-2026-11.pdf"
+      },
+      {
+        "id": "IAM-02-T1@2026-12-09",
+        "task_id": "IAM-02-T1",
+        "due": "2026-12-10",
+        "completed": "2026-12-09",
+        "by": "Security Analyst",
+        "result": "pass",
+        "evidence_ref": "mfa-coverage-2026-12.csv"
+      },
+      {
+        "id": "IAM-04-T2@2026-12-15",
+        "task_id": "IAM-04-T2",
+        "due": "2026-12-15",
+        "completed": "2026-12-15",
+        "by": "Security Analyst",
+        "result": "fail",
+        "evidence_ref": "leaver-check-2026-12.xlsx"
+      }
+    ]
+  }
+}

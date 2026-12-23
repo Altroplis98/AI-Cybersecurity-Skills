@@ -9,7 +9,7 @@ description: Guide a security leader through a structured, evidence-based assess
 
 Help a security leader build a defensible picture of their cybersecurity program, visualize its health, and generate a prioritized roadmap — **target state first**, evidence over self-attestation, mapped onto a hybrid **NIST CSF 2.0** (governance/strategy spine) + **CIS Controls v8** (technical safeguards) model.
 
-Companion skill: [`cmmi-maturity-assessment`](../cmmi-maturity-assessment/) rates the *capability of one process*; this skill assesses the *whole program's posture*.
+Companion skills: [`cmmi-maturity-assessment`](../cmmi-maturity-assessment/) rates the *capability of one process*; this skill assesses the *whole program's posture*. [`architecture-to-operations`](../architecture-to-operations/) uses the same session state to design the controls and assign their upkeep, which fills the dashboard's Operations tab.
 
 ## When to use
 - "Assess / benchmark our security program"; "what's our CSF maturity?"
@@ -26,18 +26,20 @@ Companion skill: [`cmmi-maturity-assessment`](../cmmi-maturity-assessment/) rate
 There is **no automatic memory between sessions.** The single source of truth is one JSON object matching [`assets/session-state-schema.json`](assets/session-state-schema.json).
 
 - **At every phase checkpoint, output the current session-state JSON** as a file/code block the user can save.
+- **Schema version 2.0 uses 0–3 scores.** If a saved file says `1.0`, or has no version, run `scripts/migrate_state.py` before using it.
+- **Keep `controls` and `operations` intact.** Another skill owns those sections; carry them through unchanged.
 - **On a returning session, ask first:** *"New assessment, or paste/upload your saved session-state JSON to resume?"* If resuming, load it and offer "refresh assessment" (re-run Phases 2–4) vs. "continue where we left off."
 - Write to the state object continuously so a dropped conversation can resume from the last saved copy.
 
 ## The five phases (hard checkpoint after each — never auto-advance)
 
-**Phase 0 — Target State & Context.** 10–12 context questions (industry, obligations, crown jewels, IT shape, team, risk appetite, history, horizon), then propose a **target CSF Tier (1–4) per function** with plain-English rationale the user can override. Set CIS Implementation Group (IG1/2/3) and scoping exclusions. Output: `target_profile` + `context` + a one-page **Assessment Charter** to confirm. See [`references/question-bank.md`](references/question-bank.md) §Phase0.
+**Phase 0 — Target State & Context.** 10–12 context questions (industry, obligations, crown jewels, IT shape, team, risk appetite, history, horizon), then propose a **target score (1–3) per function** with plain-English rationale the user can override. Set CIS Implementation Group (IG1/2/3) and scoping exclusions. Output: `target_profile` + `context` + a one-page **Assessment Charter** to confirm. See [`references/question-bank.md`](references/question-bank.md) §Phase0.
 
 **Phase 1 — Evidence Gathering.** Three parallel channels, evidence in priority order: (A) **artifact uploads** via the menu in [`references/artifact-menu.md`](references/artifact-menu.md) — *absence of an artifact is itself a finding*; (B) **MCP connector pulls** *if any relevant tool is connected* (else fall back to exports/screenshots — connectors are never required); (C) **security-stack inventory** (tool / coverage % / who owns it). Record each item in `evidence_register` with date, quality, and what it substantiates. Output: `evidence_register` + `stack_map` + an evidence-sufficiency readout.
 
-**Phase 2 — Structured Assessment & Scoring.** Ask **only what evidence hasn't answered**, function by function (Govern→Identify→Protect→Detect→Respond→Recover), in **batches of 4–6**, respecting skip/N-A. Score each of the 22 categories **0–4** per [`references/scoring-model.md`](references/scoring-model.md), each with an evidence basis and confidence tag; track CIS safeguards as implemented/partial/not/N-A. Compute `gaps`. Output: scored `assessment` + `gaps`, plus a plain-text score summary to confirm.
+**Phase 2 — Structured Assessment & Scoring.** Ask **only what evidence hasn't answered**, function by function (Govern→Identify→Protect→Detect→Respond→Recover), in **batches of 4–6**, respecting skip/N-A. Score each of the 22 categories **0–3** per [`references/scoring-model.md`](references/scoring-model.md), each with an evidence basis and confidence tag; track CIS safeguards as implemented/partial/not/N-A. Compute `gaps`. Output: scored `assessment` + `gaps`, plus a plain-text score summary to confirm.
 
-**Phase 3 — Health Dashboard.** Populate [`assets/dashboard-template.html`](assets/dashboard-template.html) from the JSON and publish as an Artifact: exec summary (six-function current-vs-target radar, top-5 gaps, evidence-confidence %), CSF heatmap, CIS coverage, security-stack view. Load the `artifact-design` and `dataviz` skills first; embed the JSON inline (self-contained, no external calls).
+**Phase 3 — Health Dashboard.** Run `python3 scripts/build_dashboard.py state.json dashboard.html` to fill [`assets/dashboard-template.html`](assets/dashboard-template.html) from the JSON, then publish it as an Artifact (add `--fragment` if the host supplies the page wrapper): exec summary (six-function current-vs-target radar, top-5 gaps, evidence-confidence %), CSF heatmap, CIS coverage, security-stack view, and an Operations tab when the state has `controls` and `operations`. The page is self-contained, with no external calls. Don't hand-edit the data in the HTML; change the JSON and rebuild.
 
 **Phase 4 — Roadmap (lite).** Short constraint interview (budget band, team capacity, political realities). Turn each critical gap into initiatives from [`references/initiative-library.md`](references/initiative-library.md), scored `(risk reduction × driver weight) ÷ (effort × cost)` and organized into **Quick Wins (0–90d) / Foundational (3–12mo) / Strategic (12–36mo)**. Output: a roadmap tab on the dashboard + a markdown roadmap with initiative one-pagers written in business language (reuse Phase-0 crown jewels and drivers).
 

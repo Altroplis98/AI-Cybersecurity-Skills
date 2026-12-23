@@ -1,6 +1,6 @@
 # Question Bank
 
-Ask **only what evidence hasn't already answered.** Use graded options that map to scores (`never/ad-hoc/documented/measured/optimized → 0–4`). Batch 4–6 at a time. Accept skip / N-A / "don't know" without argument.
+Ask **only what evidence hasn't already answered.** Use graded options that map to scores (`not in place / ad hoc / in place with gaps / verified → 0–3`). Batch 4–6 at a time. Accept skip / N-A / "don't know" without argument.
 
 ---
 
@@ -14,11 +14,11 @@ Ask **only what evidence hasn't already answered.** Use graded options that map 
 7. Recent history: incidents, audit findings, pen-test results, insurance renewals that changed requirements?
 8. Roadmap time horizon: 12, 18, or 36 months?
 
-### Target-tier setting (per function, after context)
-For each of GV/ID/PR/DE/RS/RC, propose a target Tier 1–4 with a one-line plain-English rationale and a concrete example. Bias defaults from context, e.g.:
-- Regulated data / audit pressure → push **GV, ID, PR** to Tier 3.
-- OT/ICS present or prior incident → push **DE, RS** up.
-- Immature/young program → **RC** may start at Tier 2 and rise later.
+### Target setting (per function, after context)
+For each of GV/ID/PR/DE/RS/RC, propose a target score 1–3 with a one-line plain-English rationale and a concrete example. Bias defaults from context, e.g.:
+- Regulated data / audit pressure → set **GV, ID, PR** to 3.
+- OT/ICS present or prior incident → set **DE, RS** to 3.
+- Immature/young program → **RC** may start at 2 and rise later.
 Let the user override each and **record the rationale** — it reappears in roadmap justifications.
 
 ### Scoping
@@ -63,4 +63,4 @@ Style: ask about **observable practice, not aspiration** ("When did you last tes
 - Is there a tested BC/DR plan with RTO/RPO, and recent restore evidence? *(RC.RP)*
 - Recovery communications plan — stakeholders, regulators, customers? *(RC.CO)*
 
-For each, translate the answer to a 0–4 score via `scoring-model.md`, set the confidence tag from the evidence basis, and note the artifact if pre-filled.
+For each, translate the answer to a 0–3 score via `scoring-model.md`, set the confidence tag from the evidence basis, and note the artifact if pre-filled.

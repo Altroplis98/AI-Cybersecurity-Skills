@@ -1,0 +1,79 @@
+---
+name: architecture-to-operations
+description: Write a security architecture document for a whole security program, then turn every control in it into an operational ownership calendar with owners, frequencies, hours, and evidence. Use when the user wants a security architecture document, a control register, a security operations calendar, a "who owns what and when" plan, or wants to update, approve, or log completed upkeep tasks. Shares one session-state JSON with cyber-program-navigator and feeds its health dashboard. To score the program, use cyber-program-navigator instead.
+---
+
+# Architecture to Operations
+
+## Purpose
+An architecture document says what should exist. It rarely says who keeps it working. This skill produces both, linked by control IDs:
+
+1. **Architecture document**: the design, one domain at a time.
+2. **Control register**: what each control needs to stay effective. The user approves it.
+3. **Ownership calendar**: recurring tasks with one owner, a due date, and proof.
+
+## When to use
+- "Write our security architecture document."
+- "Who owns each control, and how often do we check it?"
+- "Build or update our security operations calendar."
+- "Log that we finished the access review."
+
+Not for scoring maturity (`cyber-program-navigator`) or rating one process (`cmmi-maturity-assessment`).
+
+## Session state
+Everything lives in one JSON file, defined by [`session-state-schema.json`](../cyber-program-navigator/assets/session-state-schema.json) and shared with the navigator. This skill writes only `controls`, `operations`, and new `evidence_register` entries. Leave every other section unchanged.
+
+Start by asking: *"Do you have a saved session-state JSON from the program dashboard?"*
+- **Yes:** load it. If it isn't schema `2.0`, run the navigator's `scripts/migrate_state.py` first.
+- **No:** ask for crown jewels, IT footprint, team, and main tools, and start a new `2.0` file. The calendar works without scores; the dashboard needs a navigator assessment.
+
+Save the JSON for the user at every checkpoint. There is no memory between sessions.
+
+## Workflow
+Work through **one domain at a time**, and stop at each checkpoint. Default order: identity, network and OT, endpoint and email, cloud, data, detection and response, recovery, governance. Start with whichever domain has the largest critical gaps, or the one the user picks.
+
+### Stage 1: Architecture
+1. Read what the state already answers: crown jewels, stack, scores, gaps, roadmap. Confirm it; don't re-ask it.
+2. Ask only what's missing, 3–5 questions at a time, from [`references/domain-guide.md`](references/domain-guide.md).
+3. Write the domain's section using [`assets/architecture-template.md`](assets/architecture-template.md). Give each control an ID (`IAM-01`) and a status:
+   - `in-place`: working across its intended scope
+   - `partial`: working, but with gaps in scope
+   - `planned`: not working yet. Link it to a roadmap initiative.
+4. **Checkpoint:** the user confirms the design and statuses.
+
+Record what exists, not what's hoped for. If the user isn't sure a control works, mark it `partial` and say why.
+
+### Stage 2: Control register
+1. For each in-place or partial control, record what could drift, then add upkeep tasks using [`references/upkeep-patterns.md`](references/upkeep-patterns.md). Each task needs an owner, tier, frequency, hours, and evidence.
+2. Never guess an owner. Leave it `null`, and it's reported as a gap.
+3. Never guess hours silently. Propose a number and mark it as an estimate for the user to confirm.
+4. Run `python3 scripts/ops.py validate state.json --domain identity`. Fix errors; show warnings to the user.
+5. **Checkpoint:** show the register as a table. Only after the user clearly approves it, run
+   `python3 scripts/ops.py approve state.json --domain identity --by "Name"`.
+
+### Stage 3: Ownership calendar
+1. Run `python3 scripts/ops.py calendar state.json --out calendar` to write `calendar.md` and `calendar.csv` (opens in Excel). Domains that aren't approved are left out and named.
+2. Point out what needs a decision first: unowned work, roles over capacity, and overdue tasks.
+3. If a role is over capacity, offer trade-offs: lower the frequency on low-risk controls, automate, move work to a partner team, or accept the risk in writing. Don't cut tasks without the user's decision.
+
+### Keeping it current
+- **Task finished:** `ops.py complete state.json --task IAM-02-T1 --date 2026-04-03 --by "Name" --result pass --evidence "link or file name"`. This logs it, sets the next due date, and adds passed work to `evidence_register`. Ask for the evidence if it's missing; don't log a pass without it.
+- **Task failed:** log it with `--result fail`. The dashboard shows it until a later check passes.
+- **Design changed:** edit the affected controls and tasks, then run `ops.py diff old.json new.json` to list exactly what changed. Any change voids that domain's approval, so repeat the Stage 2 checkpoint for it.
+- **Dashboard:** rebuild it with the navigator's `scripts/build_dashboard.py`. The Operations tab appears once controls exist.
+
+## Rules
+- Every in-place or partial control has at least one active task. Every task traces to a control.
+- Planned controls have no tasks. They belong on the roadmap.
+- One accountable owner per control and per task. "IT and Security" is two owners.
+- The security tiers are analyst, engineer, and manager. Work done by other teams uses `partner`, and doesn't count against security's hours.
+- Completed tasks can support a score of 3. They never change a score; the assessor does that.
+
+## Output
+Two documents: the architecture document (one section per domain, plus an overview) and the ownership calendar. If the user works in Word, Excel, or another tool, deliver them in that format. Always include the updated JSON. See [`assets/example/`](assets/example/) for a finished one-domain run with fictional data.
+
+## Guardrails
+- **These outputs describe how an organization is defended.** Remind the user to store them as confidential and never in a public repository. Use role names or initials if people's names aren't needed.
+- Don't include secrets, IP addresses, full rule sets, or break-glass account details. Point to where they're kept.
+- Check current vendor documentation before stating what a product can do.
+- This is decision support. The user owns the design, the approvals, and the risk decisions.
